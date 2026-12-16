@@ -859,7 +859,7 @@
 
         <div class="progress-group">
           <span style="color: var(--ij-sky-light); letter-spacing: 0.08em;">PROGRESS</span>
-          <span id="topProgressText" class="ij-mono" style="font-size: 14px;">0 / 30</span>
+          <span id="topProgressText" class="ij-mono" style="font-size: 14px;">0 / 44</span>
           <div class="progress-track">
             <div id="topProgressBar" class="progress-fill"></div>
           </div>
@@ -891,11 +891,12 @@
             <div class="hero-badges">
               <div class="ij-sticker">
                 <span class="live-dot"></span>
-                LIVE DRILL · UE5 기준 · 이미지 151장 분석
+                LIVE DRILL · UE5 실습 + 핵심 이론
               </div>
-              <span class="ij-chip">객관식 15</span>
-              <span class="ij-chip">단답형 15</span>
-              <span class="ij-chip">암기카드 24</span>
+              <span class="ij-chip">객관식 22</span>
+              <span class="ij-chip">단답형 22</span>
+              <span class="ij-chip">이론 집중 14</span>
+              <span class="ij-chip">암기카드 36</span>
             </div>
 
             <h1 class="ij-display hero-title">
@@ -905,8 +906,9 @@
 
             <p class="hero-desc">
               <strong>언리얼 엔진 5 (UE 5.6 수업 기준)</strong>으로 정리한
-              <strong>1편(캐릭터·AnimBP·SpringArm·무기·이동·몽타주)</strong>과
-              <strong>2편(연타 버그 수정·콤보·MenuLevel·쉐이더·DefaultPawn 제거)</strong> 실전 문제 폼입니다.
+              <strong>1편(캐릭터·AnimBP·SpringArm·무기·이동·몽타주)</strong>,
+              <strong>2편(연타 버그·콤보·MenuLevel·쉐이더·DefaultPawn)</strong> 실습 핵심과
+              <strong>UE5 핵심 이론(클래스 계층·애니메이션·회전·입력·모빌리티·PBR)</strong>까지 모두 담았습니다.
               서술형은 <strong>전부 단답형</strong>으로 자동 채점됩니다!
             </p>
           </div>
@@ -922,8 +924,8 @@
             </div>
             <dl class="spec-dl">
               <div class="spec-row"><dt>엔진 기준</dt><dd>Unreal Engine 5 (5.6)</dd></div>
-              <div class="spec-row"><dt>문항</dt><dd>객관식 15 + 단답 15</dd></div>
-              <div class="spec-row"><dt>단답형 채점</dt><dd style="color: var(--ij-blue);">대소문자·공백 유연</dd></div>
+              <div class="spec-row"><dt>문항 구성</dt><dd>실습 30 + 이론 14 (총 44)</dd></div>
+              <div class="spec-row"><dt>단답형 채점</dt><dd style="color: var(--ij-blue);">영문·한글·공백 유연</dd></div>
             </dl>
           </div>
         </div>
@@ -974,14 +976,15 @@
         </div>
 
         <div class="tab-row" role="tablist">
-          <button type="button" data-tab="all" onclick="switchTab('all')" class="tab-btn ij-lift is-active">전체 모의고사 · 30</button>
-          <button type="button" data-tab="mcq" onclick="switchTab('mcq')" class="tab-btn ij-lift">객관식 · 15</button>
-          <button type="button" data-tab="short" onclick="switchTab('short')" class="tab-btn ij-lift">단답형 집중 · 15</button>
-          <button type="button" data-tab="part1" onclick="switchTab('part1')" class="tab-btn ij-lift">1편 (캐릭터·공격) · 18</button>
-          <button type="button" data-tab="part2" onclick="switchTab('part2')" class="tab-btn ij-lift">2편 (버그·메뉴) · 12</button>
+          <button type="button" data-tab="all" onclick="switchTab('all')" class="tab-btn ij-lift is-active">전체 모의고사 · 44</button>
+          <button type="button" data-tab="mcq" onclick="switchTab('mcq')" class="tab-btn ij-lift">객관식 · 22</button>
+          <button type="button" data-tab="short" onclick="switchTab('short')" class="tab-btn ij-lift">단답형 집중 · 22</button>
+          <button type="button" data-tab="theory" onclick="switchTab('theory')" class="tab-btn ij-lift is-accent">UE5 이론 집중 · 14</button>
+          <button type="button" data-tab="part1" onclick="switchTab('part1')" class="tab-btn ij-lift">1편 실습 · 21</button>
+          <button type="button" data-tab="part2" onclick="switchTab('part2')" class="tab-btn ij-lift">2편 실습 · 9</button>
           <button type="button" id="wrongTabBtn" data-tab="wrong" onclick="switchTab('wrong')" class="tab-btn ij-lift is-danger">오답 복습 · 0</button>
-          <button type="button" data-tab="cards" onclick="switchTab('cards')" class="tab-btn ij-lift is-accent">단답형 암기 카드 · 24 ↗</button>
-          <button type="button" data-tab="sheet" onclick="switchTab('sheet')" class="tab-btn ij-lift is-accent">시험 핵심 족보 표 ↗</button>
+          <button type="button" data-tab="cards" onclick="switchTab('cards')" class="tab-btn ij-lift is-accent">단답형 암기 카드 · 36 ↗</button>
+          <button type="button" data-tab="sheet" onclick="switchTab('sheet')" class="tab-btn ij-lift is-accent">이론 &amp; 핵심 족보 ↗</button>
         </div>
 
         <div id="dotNavWrap">
@@ -1011,10 +1014,10 @@
           </div>
         </div>
         <div class="result-stats">
-          <div class="stat-box"><div class="stat-label">객관식 (15)</div><div id="statMcq" class="stat-val ij-mono">0 / 15</div></div>
-          <div class="stat-box"><div class="stat-label">단답형 (15)</div><div id="statShort" class="stat-val ij-mono">0 / 15</div></div>
-          <div class="stat-box"><div class="stat-label">1편 정답률</div><div id="statPart1" class="stat-val ij-mono">0%</div></div>
-          <div class="stat-box"><div class="stat-label">2편 정답률</div><div id="statPart2" class="stat-val ij-mono">0%</div></div>
+          <div class="stat-box"><div class="stat-label">객관식 (22)</div><div id="statMcq" class="stat-val ij-mono">0 / 22</div></div>
+          <div class="stat-box"><div class="stat-label">단답형 (22)</div><div id="statShort" class="stat-val ij-mono">0 / 22</div></div>
+          <div class="stat-box"><div class="stat-label">1·2편 실습 정답률</div><div id="statPart1" class="stat-val ij-mono">0%</div></div>
+          <div class="stat-box"><div class="stat-label">UE5 이론 정답률</div><div id="statPart2" class="stat-val ij-mono">0%</div></div>
         </div>
       </section>
 
@@ -1025,8 +1028,8 @@
       <section id="cardsContainer" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
         <div class="sky-banner">
           <div>
-            <span class="ij-kicker" style="color: var(--ij-navy);">FLASHCARDS · 24</span>
-            <h2 style="margin:2px 0 0; font-size:21px; font-weight:900; color:var(--ij-navy);">단답형 초고속 암기 카드 (클릭해서 정답 확인)</h2>
+            <span class="ij-kicker" style="color: var(--ij-navy);">FLASHCARDS · 36</span>
+            <h2 style="margin:2px 0 0; font-size:21px; font-weight:900; color:var(--ij-navy);">실습 + UE5 이론 단답형 암기 카드 (클릭해서 정답 확인)</h2>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" onclick="flipAllCards(true)" class="ij-lift btn-dark">전체 정답 보기</button>
@@ -1047,7 +1050,29 @@
         </div>
 
         <div class="ij-card">
-          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900;">1. 최우선 단답형 암기 족보</h3>
+          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900; color:var(--ij-blue);">1. UE5 핵심 이론 개념표 (클래스·애니메이션·회전·라이트·PBR)</h3>
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead>
+                <tr><th>이론 영역</th><th>핵심 용어</th><th>시험 빈출 개념 정리</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>클래스 계층</strong></td><td class="ij-mono" style="font-weight:900;">Actor → Pawn → Character</td><td><strong>Actor</strong>: 월드 배치 기본 오브젝트 / <strong>Pawn</strong>: 컨트롤러 빙의(Possess)로 입력 수신 / <strong>Character</strong>: <code>CharacterMovement</code>·캡슐·메시 등 보행 이동 포함</td></tr>
+                <tr><td><strong>컴포넌트</strong></td><td class="ij-mono" style="font-weight:900;">Actor vs Scene Component</td><td><strong>Actor Component</strong>는 트랜스폼 없음(예: CharacterMovement), <strong>Scene Component</strong>는 트랜스폼(위치·회전·스케일)이 있어 계층 부착 가능(예: SpringArm, Camera)</td></tr>
+                <tr><td><strong>제어 &amp; 규칙</strong></td><td class="ij-mono" style="font-weight:900;">PlayerController / GameModeBase</td><td><strong>PlayerController</strong>: 폰 빙의·입력 전달·카메라 뷰 관리 / <strong>GameModeBase</strong>: 게임 규칙 및 레벨 시작 시 기본 스폰 클래스(Default Pawn Class 등) 정의</td></tr>
+                <tr><td><strong>애니메이션</strong></td><td class="ij-mono" style="font-weight:900;">State Machine / Montage / Notify</td><td><strong>State Machine</strong>: 조건(Transition Rule) 기반 상태 전환 / <strong>Montage</strong>: 이벤트성 일회 모션 재생(AnimGraph의 <code>DefaultSlot</code> 필수) / <strong>Notify</strong>: 특정 프레임 이벤트 트리거</td></tr>
+                <tr><td><strong>3축 회전</strong></td><td class="ij-mono" style="font-weight:900;">Roll(X) / Pitch(Y) / Yaw(Z)</td><td><strong>Yaw</strong>는 Z축 좌우 회전. 이동 방향으로 몸이 돌려면 <code>Use Controller Rotation Yaw = false</code> + <code>Orient Rotation to Movement = true</code> 조합 필수</td></tr>
+                <tr><td><strong>입력 시스템</strong></td><td class="ij-mono" style="font-weight:900;">Action / Axis / Enhanced Input</td><td><strong>Action</strong>: Pressed/Released 단발 이벤트 / <strong>Axis</strong>: 매 프레임 연속 float(미입력 시 0.0) / <strong>UE5 Enhanced Input</strong>: Input Action(IA) + Input Mapping Context(IMC) 분리</td></tr>
+                <tr><td><strong>블루프린트</strong></td><td class="ij-mono" style="font-weight:900;">Cast To / Branch / Sequence</td><td><strong>Cast To</strong>: 상위 참조를 하위 클래스로 변환해 전용 변수·이벤트 호출 / <strong>Branch</strong>: 참/거짓 분기 / <strong>Sequence</strong>: Then 0→1 순차 실행</td></tr>
+                <tr><td><strong>모빌리티</strong></td><td class="ij-mono" style="font-weight:900;">Static / Stationary / Movable</td><td><strong>Static</strong>: 런타임 변경 불가(베이크, 최고 성능) / <strong>Stationary</strong>: 위치 고정, 강도·색상 변경 가능 / <strong>Movable</strong>: 위치·회전·강도·색상 모두 동적 변경</td></tr>
+                <tr><td><strong>PBR 머티리얼</strong></td><td class="ij-mono" style="font-weight:900;">Default Lit / PBR 5속성</td><td><strong>Default Lit</strong>: 조명·반사 계산(Unlit은 자체 발광만) / <strong>BaseColor</strong>(고유색) · <strong>Metallic</strong>(0비금속~1금속) · <strong>Specular</strong>(비금속 반사, 기본 0.5) · <strong>Roughness</strong>(0거울~1무광) · <strong>Emissive</strong>(자체 발광)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ij-card">
+          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900;">2. 최우선 단답형 암기 족보 (실습 + 이론 36개)</h3>
           <div class="sheet-table-wrap">
             <table class="sheet-table">
               <thead>
@@ -1059,7 +1084,7 @@
         </div>
 
         <div class="ij-card">
-          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900; color:var(--ij-live);">2. 블로그 오타 &amp; 시험 함정 주의보</h3>
+          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900; color:var(--ij-live);">3. 블로그 오타 &amp; 시험 함정 주의보</h3>
           <div class="sheet-table-wrap">
             <table class="sheet-table">
               <thead>
@@ -1465,6 +1490,171 @@
         accepted: ['Default Pawn Class', 'DefaultPawnClass'],
         displayAnswer: 'Default Pawn Class',
         explanation: 'Default Pawn Class는 "레벨 실행 시 기본으로 스폰될 폰을 연결하는 항목"입니다. Game Mode Base 부모로 BP_UserGameMode를 만든 뒤 프로젝트 세팅 > 맵 & 모드에서 Default Pawn Class를 None으로 설정하면 DefaultPawn이 사라집니다.'
+      },
+
+      // PART C: UE5 핵심 이론 객관식 (7문항: 31~37)
+      {
+        id: 31, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · 기본 클래스 & 컴포넌트 계층 (1편 이미지 3 연계)',
+        question: '언리얼 엔진 5의 기본 클래스 및 컴포넌트에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          'Actor는 월드에 배치하거나 스폰할 수 있는 가장 기본적인 오브젝트이다.',
+          'Pawn은 컨트롤러에 빙의(Possess)되면 입력을 받을 수 있는 액터이다.',
+          'Character는 Pawn을 상속하며 걸어다니는 이동 기능(CharacterMovement)이 기본 포함된 폰 유형이다.',
+          'Actor Component는 씬 트랜스폼(위치·회전·스케일)을 가지며 다른 컴포넌트에 계층적으로 부착할 수 있다.'
+        ],
+        answer: 3,
+        explanation: '트랜스폼(위치·회전·스케일)을 가지고 다른 컴포넌트에 부모-자식 계층으로 부착할 수 있는 것은 Scene Component입니다. Actor Component(예: CharacterMovement)는 트랜스폼이 없는 순수 기능 컴포넌트입니다.'
+      },
+      {
+        id: 32, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · 애니메이션 시스템 원리 (AnimBP / Montage / Notify)',
+        question: 'UE5 애니메이션 시스템(AnimBlueprint, State Machine, Anim Montage, Notify)의 동작 원리로 옳은 것은?',
+        options: [
+          'Anim Montage는 AnimGraph에 Slot 노드(DefaultSlot 등)를 연결하지 않아도 스테이트 머신을 자동으로 덮어써 재생된다.',
+          'Anim Montage는 공격·스킬·피격 같은 이벤트성 애니메이션을 블루프린트에서 직접 제어·재생하기 위한 에셋이며, AnimGraph에 Slot 노드가 연결되어 있어야 출력된다.',
+          'State Machine의 Transition Rule은 Float 값을 반환하며 값이 클수록 빠르게 전환된다.',
+          'Anim Notify는 메시의 정점 좌표를 실시간으로 변형하는 셰이더 기능이다.'
+        ],
+        answer: 1,
+        explanation: 'State Machine은 Idle/Run 같은 지속 상태 전환(Boolean 조건의 Transition Rule)을 담당하고, Anim Montage는 이벤트성 동작을 제어하며 AnimGraph의 DefaultSlot을 거쳐야 출력됩니다. Anim Notify는 특정 프레임 시점에 이벤트를 발생시킵니다.'
+      },
+      {
+        id: 33, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · 3축 회전(Roll/Pitch/Yaw) & 캐릭터 회전 원리',
+        question: '언리얼 엔진의 3축 회전과 캐릭터 방향 제어 원리에 대한 설명으로 옳은 것은?',
+        options: [
+          'X축은 Yaw, Y축은 Roll, Z축은 Pitch에 해당한다.',
+          'Use Controller Rotation Yaw가 true이면 이동 방향에 관계없이 캐릭터가 항상 컨트롤러의 좌우(Yaw) 회전각을 따르므로, 이동 방향으로 회전시키려면 false로 꺼야 한다.',
+          'Orient Rotation to Movement는 카메라의 시야각(FOV)을 자동으로 조절하는 옵션이다.',
+          'SpringArm의 Use Pawn Control Rotation을 false로 두면 캐릭터가 회전할 때 카메라가 절대 따라 회전하지 않는다.'
+        ],
+        answer: 1,
+        explanation: '언리얼 회전축은 X=Roll(기울기), Y=Pitch(상하), Z=Yaw(좌우)입니다. 액션RPG처럼 이동 방향으로 몸을 돌리려면 Use Controller Rotation Yaw = false로 컨트롤러 고정을 풀고 Orient Rotation to Movement = true로 켜야 합니다.'
+      },
+      {
+        id: 34, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · 입력 시스템 (Action vs Axis & Enhanced Input)',
+        question: '언리얼 엔진의 입력 처리 방식(Action Mapping, Axis Mapping, UE5 Enhanced Input)에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          'Action Mapping은 키를 누르거나 떼는 시점(Pressed / Released)의 단발성 이벤트 처리에 적합하다.',
+          'Axis Mapping은 매 프레임 연속적인 float 축 값(Scale 적용)을 전달하여 이동이나 시점 회전에 사용된다.',
+          'UE5의 향상된 입력(Enhanced Input)은 Input Action(IA)과 Input Mapping Context(IMC)로 동작과 키 매핑을 분리 관리한다.',
+          'Axis Mapping 이벤트는 사용자가 해당 키를 누르지 않은 상태에서는 전혀 호출되지 않는다.'
+        ],
+        answer: 3,
+        explanation: 'Axis Mapping 이벤트는 키를 누르지 않은 상태에서도 매 프레임 Axis Value = 0.0으로 계속 호출됩니다. 반면 Action Mapping은 버튼을 누르거나(Pressed) 뗄 때(Released)만 호출됩니다.'
+      },
+      {
+        id: 35, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · 블루프린트 형변환(Cast To) & 흐름 제어',
+        question: '블루프린트 형변환(Cast To)과 흐름 제어 노드에 대한 설명으로 옳은 것은?',
+        options: [
+          'Cast To는 상위/범용 클래스 참조(Character, Pawn 등)를 특정 하위 클래스(BP_Player) 타입으로 안전하게 변환하여 전용 변수나 커스텀 이벤트에 접근하는 노드이다.',
+          'Sequence 노드는 연결된 Then 0과 Then 1 중 하나를 무작위로 선택해 실행한다.',
+          'Branch 노드는 열거형(Enum)의 각 항목 개수만큼 출력 실행 핀을 자동으로 생성한다.',
+          'Cast To가 실패하면 게임이 즉시 강제 종료되며 Cast Failed 핀은 사용할 수 없다.'
+        ],
+        answer: 0,
+        explanation: 'Cast To는 범용 참조를 구체적인 하위 블루프린트 타입으로 변환하며, 변환 실패 시 Cast Failed 핀으로 안전하게 분기합니다. Sequence는 Then 0, Then 1 순서대로 순차 실행하고, Enum 다중 분기는 Switch on Enum이 담당합니다.'
+      },
+      {
+        id: 36, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · 라이트 모빌리티 3종 (2편 MenuLevel 연계)',
+        question: 'UE5 라이트의 모빌리티(Mobility: Static, Stationary, Movable)에 대한 설명으로 옳은 것은?',
+        options: [
+          'Static 라이트는 런타임에 위치와 색상을 자유롭게 바꿀 수 있지만 성능 비용이 가장 높다.',
+          'Stationary 라이트는 위치는 고정되지만 런타임에 밝기(강도)와 색상을 변경할 수 있으며, 정적·동적 그림자를 혼합 사용한다.',
+          'Movable 라이트는 라이트맵에 완전히 구워(Bake) 런타임 계산 비용이 0이다.',
+          'Directional Light는 위치(Location) 좌표가 멀어질수록 빛의 세기가 급격히 감쇠한다.'
+        ],
+        answer: 1,
+        explanation: 'Static(위치·속성 모두 고정, 베이크, 최고 성능), Stationary(위치 고정, 런타임 강도·색상 변경 가능), Movable(위치·회전·강도·색상 모두 동적 변경 가능, 비용 가장 높음)입니다. 또한 Directional Light는 태양광처럼 무한 거리 평행광이라 위치가 아닌 회전(방향)이 중요합니다.'
+      },
+      {
+        id: 37, type: 'mcq', part: 'theory',
+        source: 'UE5 이론 · PBR 머티리얼 & 셰이딩 모델 (2편 M_UI_IntroBG02 연계)',
+        question: 'UE5 PBR(물리 기반 렌더링) 머티리얼 속성과 셰이딩 모델에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          'Default Lit 셰이딩 모델은 라이트의 빛·그림자·반사 영향을 계산하는 표준 PBR 모델이다.',
+          'Roughness 값이 1.0에 가까울수록 표면이 거칠어져 무광(확산 반사)에 가까워지고, 0에 가까울수록 거울처럼 매끈해진다.',
+          'Metallic은 0(비금속)에서 1(순수 금속) 사이의 값으로 표면의 금속성을 표현한다.',
+          'Emissive Color는 외부 라이트의 빛을 받아야만 색이 나타나는 그림자 반사 전용 핀이다.'
+        ],
+        answer: 3,
+        explanation: 'Emissive Color는 외부 라이트가 없어도 머티리얼 표면 자체가 스스로 빛을 내는 자체 발광 입력입니다. 반대로 라이트 영향을 무시하고 Emissive만 쓰는 셰이딩 모델이 Unlit입니다.'
+      },
+
+      // PART D: UE5 핵심 이론 단답형 (7문항: 38~44)
+      {
+        id: 38, type: 'short', part: 'theory',
+        source: 'UE5 이론 · 컴포넌트 분류 (1편 이미지 3 연계)',
+        question: '트랜스폼이 없는 Actor Component와 달리, 자체 씬 트랜스폼(위치·회전·스케일)을 가지며 다른 컴포넌트에 부모-자식 계층으로 부착할 수 있는 컴포넌트 클래스 이름은? (영어 또는 한글)',
+        placeholder: '예: Scene Component 또는 씬 컴포넌트',
+        hint: '영어: S____ C________ / 한글: ㅆ ㅋㅍㄴㅌ',
+        accepted: ['Scene Component', 'SceneComponent', '씬 컴포넌트', '씬컴포넌트'],
+        displayAnswer: 'Scene Component (씬 컴포넌트)',
+        explanation: '부모 클래스 선택 창 설명 그대로: "씬 컴포넌트 - 씬 트랜스폼을 갖는 컴포넌트로, 다른 씬 컴포넌트에 붙일 수 있습니다." SpringArm, Camera, Mesh, PointLight 등이 모두 Scene Component 계열입니다.'
+      },
+      {
+        id: 39, type: 'short', part: 'theory',
+        source: 'UE5 이론 · Controller와 Pawn의 관계 (1편 이미지 3·70 연계)',
+        question: '언리얼 엔진에서 Player Controller(또는 AI Controller)가 특정 Pawn의 제어권을 획득해 입력을 전달할 수 있게 되는 개념을 무엇이라 하는가? (한글 또는 영어)',
+        placeholder: '예: 빙의 또는 Possess',
+        hint: '한글 2글자(ㅂㅇ) 또는 영어 P______',
+        accepted: ['빙의', 'Possess', 'Possession', '포제스', '빙의(Possess)'],
+        displayAnswer: '빙의 (Possess)',
+        explanation: '컨트롤러가 폰을 소유하여 입력을 보내는 것을 빙의(Possess)라고 합니다. 1편에서 Auto Possess Player = Player 0으로 설정한 이유도 시작 시 Player 0 컨트롤러가 BP_Player에 자동 빙의되게 하기 위함입니다.'
+      },
+      {
+        id: 40, type: 'short', part: 'theory',
+        source: 'UE5 이론 · 애니메이션 이벤트 트리거 (1편·2편 몽타주 연계)',
+        question: '애니메이션 시퀀스나 몽타주 타임라인의 특정 프레임 시점에 공격 판정 시작/종료, 사운드, 모션 완료 등의 이벤트를 발생시키는 언리얼 엔진 기능 이름은? (영어 또는 한글)',
+        placeholder: '예: Anim Notify 또는 노티파이',
+        hint: '영어: A___ N_____ (또는 N_____) / 한글: ㄴㅌㅍㅇ',
+        accepted: ['Anim Notify', 'AnimNotify', 'Notify', '애님 노티파이', '애님노티파이', '노티파이'],
+        displayAnswer: 'Anim Notify (애님 노티파이)',
+        explanation: 'Anim Notify는 애니메이션 재생 중 원하는 정확한 프레임에 블루프린트 이벤트(AnimNotify_OnAttackStartFrame, AnimNotify_OnAnimFinish 등)를 호출하는 핵심 기능입니다.'
+      },
+      {
+        id: 41, type: 'short', part: 'theory',
+        source: 'UE5 이론 · 블루프린트 객체 지향 (BP_PlayerAnim 연계)',
+        question: '블루프린트에서 Get Player Character 같은 상위(범용) 클래스 참조를 특정 하위 클래스(BP_Player) 타입으로 변환하여 전용 변수나 커스텀 이벤트에 접근하는 연산/개념 이름은? (한글 또는 영어)',
+        placeholder: '예: 형변환 또는 Cast',
+        hint: '한글 3글자(ㅎㅂㅎ) / 영어 C___ (또는 C______)',
+        accepted: ['형변환', 'Cast', 'Casting', 'Cast To', '캐스팅', '캐스트', '형 변환'],
+        displayAnswer: '형변환 (Cast / Casting)',
+        explanation: 'BP_PlayerAnim에서 Get Player Character(반환형: Character)를 "BP_Player 에 형변환(Cast To BP_Player)" 노드로 변환해야 BP_Player 안에 정의된 OnAttackEndFrame, OnAnimFinish 등을 호출할 수 있습니다.'
+      },
+      {
+        id: 42, type: 'short', part: 'theory',
+        source: 'UE5 이론 · 3축 회전 (1편 이미지 31·76 연계)',
+        question: '언리얼 엔진의 3축 회전(Roll, Pitch, Yaw) 중, Z축을 기준으로 캐릭터가 좌/우로 고개나 몸을 돌리는 회전 성분의 영어 이름은?',
+        placeholder: '영어 3글자 입력 (Roll / Pitch / Yaw 중 하나)',
+        hint: 'Y__ (Use Controller Rotation ___)',
+        accepted: ['Yaw', '요'],
+        displayAnswer: 'Yaw',
+        explanation: '언리얼 엔진 회전 성분은 X축 = Roll(좌우 기울임), Y축 = Pitch(위아래 끄덕임), Z축 = Yaw(좌우 회전)입니다.'
+      },
+      {
+        id: 43, type: 'short', part: 'theory',
+        source: 'UE5 이론 · 라이트 모빌리티 (2편 DirectionalLight 연계)',
+        question: '라이트 모빌리티 3종(Static, Stationary, Movable) 중, 위치는 고정되어 이동할 수 없지만 런타임에 밝기(강도)와 색상은 변경할 수 있는 모빌리티는? (영어 또는 한글)',
+        placeholder: '예: Stationary 또는 스테이셔너리',
+        hint: '영어: S_________ / 한글: ㅅㅌㅇㅅㄴㄹ',
+        accepted: ['Stationary', '스테이셔너리'],
+        displayAnswer: 'Stationary (스테이셔너리)',
+        explanation: 'Static(완전 고정·베이크), Stationary(위치 고정 + 런타임 강도/색상 변경 가능), Movable(위치·회전·강도·색상 모두 동적 변경) 3가지의 차이는 시험 단골 이론입니다.'
+      },
+      {
+        id: 44, type: 'short', part: 'theory',
+        source: 'UE5 이론 · PBR 머티리얼 속성 (2편 M_UI_IntroBG02 연계)',
+        question: 'PBR 머티리얼 속성 중 표면의 거칠기를 제어하며, 0에 가까울수록 거울처럼 매끈하게 반사되고 1에 가까울수록 완전한 무광(거친 표면)이 되는 속성 이름은? (영어 또는 한글)',
+        placeholder: '예: Roughness 또는 러프니스',
+        hint: '영어: R________ / 한글: ㄹㅍㄴㅅ',
+        accepted: ['Roughness', '러프니스', '거칠기'],
+        displayAnswer: 'Roughness (러프니스)',
+        explanation: 'Roughness(거칠기)는 0(완전 매끈/거울 반사) ~ 1(완전 거침/무광) 범위입니다. 2편 M_UI_IntroBG02에서는 Metallic 1.0, Specular 0.5, Roughness 1.0으로 설정했습니다.'
       }
     ];
 
@@ -1492,7 +1682,19 @@
       { tag: '2편 · 메뉴레벨', q: 'MenuLevel 생성 템플릿 / 저장 경로 / 배치 액터 4종', a: '빈 레벨(Empty Level) / 0_UserGame/Maps / DirectionalLight, CameraActor, Plane, PointLight' },
       { tag: '2편 · 메뉴카메라', q: 'MenuLevel CameraActor 핵심 설정 2가지', a: 'Constrain Aspect Ratio(종횡비 제한) = false / Auto Activate for Player = Player 0' },
       { tag: '2편 · 쉐이더/이펙트', q: 'M_UI_IntroBG02 셰이딩 모델 & 3대 수치 / 파티클 2종', a: 'Default Lit (Metallic 1, Specular 0.5, Roughness 1) / P_Fire_NeverEnding, P_Title_Main_Effect' },
-      { tag: '2편 · 디폴트폰', q: 'DefaultPawn 제거 3단계 (부모 / 메뉴 / 항목=값)', a: 'Game Mode Base (BP_UserGameMode) → 프로젝트 세팅 > 맵 & 모드 → Default Pawn Class = None' }
+      { tag: '2편 · 디폴트폰', q: 'DefaultPawn 제거 3단계 (부모 / 메뉴 / 항목=값)', a: 'Game Mode Base (BP_UserGameMode) → 프로젝트 세팅 > 맵 & 모드 → Default Pawn Class = None' },
+      { tag: '이론 · 클래스', q: 'Actor → Pawn → Character의 상속 관계와 핵심 차이', a: 'Actor(월드 배치) → Pawn(빙의 시 입력 수신) → Character(CharacterMovement 보행 이동 포함)' },
+      { tag: '이론 · 컴포넌트', q: 'Actor Component vs Scene Component의 핵심 차이', a: 'Actor Component: 트랜스폼 없음 / Scene Component: 트랜스폼 보유 및 부모-자식 계층 부착 가능' },
+      { tag: '이론 · 제어권', q: 'Controller가 Pawn의 제어권을 얻어 입력을 전달하는 개념', a: '빙의 (Possess)' },
+      { tag: '이론 · 게임모드', q: '게임 규칙과 기본 스폰 클래스(Default Pawn 등)를 정의하는 클래스', a: 'Game Mode Base (GameModeBase)' },
+      { tag: '이론 · 애님BP', q: 'Animation Blueprint의 2가지 핵심 그래프와 역할', a: 'Event Graph(변수 계산·노티파이 이벤트) / AnimGraph(최종 애니메이션 포즈 평가·블렌딩)' },
+      { tag: '이론 · 몽타주', q: 'State Machine vs Anim Montage의 용도 차이', a: 'State Machine: Idle/Run 등 지속 상태 전환 / Montage: 공격·피격 등 이벤트성 모션 재생(DefaultSlot 필수)' },
+      { tag: '이론 · 노티파이', q: '애니메이션 특정 프레임에 이벤트를 발생시키는 기능', a: 'Anim Notify (애님 노티파이)' },
+      { tag: '이론 · 3축회전', q: '언리얼 엔진 X / Y / Z축 회전 명칭', a: 'X = Roll(기울기) / Y = Pitch(상하) / Z = Yaw(좌우 회전)' },
+      { tag: '이론 · 입력', q: 'Action Mapping vs Axis Mapping vs UE5 Enhanced Input', a: 'Action(단발 Pressed/Released) / Axis(매 프레임 연속 float, 미입력 시 0.0) / Enhanced Input(IA + IMC)' },
+      { tag: '이론 · 형변환', q: '상위 참조(Character)를 하위 클래스(BP_Player)로 변환하는 연산', a: '형변환 (Cast / Cast To)' },
+      { tag: '이론 · 모빌리티', q: '라이트 모빌리티 3종 (Static / Stationary / Movable) 차이', a: 'Static(완전 고정·베이크) / Stationary(위치 고정·강도·색상 변경) / Movable(위치·속성 모두 동적)' },
+      { tag: '이론 · PBR', q: 'Default Lit vs Unlit / PBR 핵심 속성 (Metallic·Roughness·Emissive)', a: 'Default Lit(조명 계산) vs Unlit(자체발광만) / Metallic(0비금속~1금속) · Roughness(0거울~1무광) · Emissive(자체발광)' }
     ];
 
     let currentTab = 'all';
@@ -1521,6 +1723,7 @@
     function getFilteredQuestions() {
       if (currentTab === 'mcq') return QUESTIONS.filter(q => q.type === 'mcq');
       if (currentTab === 'short') return QUESTIONS.filter(q => q.type === 'short');
+      if (currentTab === 'theory') return QUESTIONS.filter(q => q.part === 'theory');
       if (currentTab === 'part1') return QUESTIONS.filter(q => q.part === 1);
       if (currentTab === 'part2') return QUESTIONS.filter(q => q.part === 2);
       if (currentTab === 'wrong') return QUESTIONS.filter(q => graded[q.id] === false);
@@ -1624,7 +1827,7 @@
         const num = String(q.id).padStart(2, '0');
         const isGraded = graded[q.id] !== undefined;
         const isCorrect = graded[q.id] === true;
-        const partLabel = q.part === 1 ? '1편 · 캐릭터/공격' : '2편 · 버그/메뉴';
+        const partLabel = q.part === 1 ? '1편 · 실습' : (q.part === 2 ? '2편 · 실습' : 'UE5 · 핵심 이론');
         const typeLabel = q.type === 'mcq' ? '객관식' : '단답형 서술형';
         const typeCls = q.type === 'mcq' ? 'badge-mcq' : 'badge-short';
         const statusHtml = isGraded
@@ -1734,19 +1937,21 @@
       if (!hasFinalGraded) { banner.classList.add('hidden'); return; }
       banner.classList.remove('hidden');
       const totalCorrect = QUESTIONS.filter(q => graded[q.id] === true).length;
-      const mcqCorrect = QUESTIONS.filter(q => q.type === 'mcq' && graded[q.id] === true).length;
-      const shortCorrect = QUESTIONS.filter(q => q.type === 'short' && graded[q.id] === true).length;
-      const p1 = QUESTIONS.filter(q => q.part === 1);
-      const p2 = QUESTIONS.filter(q => q.part === 2);
-      const p1Ok = p1.filter(q => graded[q.id] === true).length;
-      const p2Ok = p2.filter(q => graded[q.id] === true).length;
+      const mcqAll = QUESTIONS.filter(q => q.type === 'mcq');
+      const shortAll = QUESTIONS.filter(q => q.type === 'short');
+      const mcqCorrect = mcqAll.filter(q => graded[q.id] === true).length;
+      const shortCorrect = shortAll.filter(q => graded[q.id] === true).length;
+      const prac = QUESTIONS.filter(q => q.part === 1 || q.part === 2);
+      const theo = QUESTIONS.filter(q => q.part === 'theory');
+      const pracOk = prac.filter(q => graded[q.id] === true).length;
+      const theoOk = theo.filter(q => graded[q.id] === true).length;
       const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
 
       document.getElementById('resultHeadline').textContent = `${totalCorrect} / ${QUESTIONS.length}문항 정답 (${pct}점)`;
-      document.getElementById('statMcq').textContent = `${mcqCorrect} / 15`;
-      document.getElementById('statShort').textContent = `${shortCorrect} / 15`;
-      document.getElementById('statPart1').textContent = `${Math.round((p1Ok / p1.length) * 100)}%`;
-      document.getElementById('statPart2').textContent = `${Math.round((p2Ok / p2.length) * 100)}%`;
+      document.getElementById('statMcq').textContent = `${mcqCorrect} / ${mcqAll.length}`;
+      document.getElementById('statShort').textContent = `${shortCorrect} / ${shortAll.length}`;
+      document.getElementById('statPart1').textContent = `${Math.round((pracOk / prac.length) * 100)}%`;
+      document.getElementById('statPart2').textContent = `${Math.round((theoOk / theo.length) * 100)}%`;
     }
 
     function switchTab(tab) { currentTab = tab; renderAll(); }
