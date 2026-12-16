@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UE5 ActionRPG 1~2 · 2학기 2차고사 실전 모의고사</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* ijou.net Ice-Blue Neo-Pop Editorial Theme (scoped on .ijou-app) */
+    .ijou-app {
+      --ij-navy: #0f2a4f;
+      --ij-blue: #1c64c8;
+      --ij-sky: #5cb0f1;
+      --ij-sky-light: #b0cfee;
+      --ij-tint: #eef7ff;
+      --ij-white: #ffffff;
+      --ij-muted: #4f6b8a;
+      --ij-live: #d7263d;
+      --ij-live-soft: #fff1f3;
+      --ij-ok: #0a8754;
+      --ij-ok-soft: #ecfdf5;
+      --ij-warn: #d97706;
+      --ij-warn-soft: #fffbeb;
+      --ij-bar-track: #2a4a75;
+      --ij-hero-base: #c9e3fa;
+      --ij-hero-pale: #dceefc;
+      --ij-hero-light: #b3d6f6;
+      --ij-hero-mid: #7fb6ec;
+      --ij-hero-shade: #24569a;
+
+      font-family: "Pretendard", "SUIT", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ij-navy);
+      background-color: var(--ij-tint);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      word-break: keep-all;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .ij-display {
+      font-family: "Arial Black", "Impact", "Segoe UI Black", "Pretendard", "Noto Sans KR", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+    }
+    .ij-kicker {
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .ij-mono {
+      font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+    }
+
+    /* Outline typography */
+    .ij-outline-sky {
+      color: transparent;
+      -webkit-text-stroke: 1.8px var(--ij-sky);
+      paint-order: stroke fill;
+    }
+    .ij-outline-white {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
+      paint-order: stroke fill;
+    }
+    .ij-outline-footer {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(92, 176, 241, 0.52);
+      paint-order: stroke fill;
+    }
+
+    /* Sticky Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--ij-navy);
+      color: var(--ij-white);
+      border-bottom: 2px solid var(--ij-navy);
+    }
+    .top-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ij-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      border: 2px solid var(--ij-navy);
+      background: var(--ij-white);
+      color: var(--ij-navy);
+      box-shadow: 3px 3px 0 var(--ij-sky);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .dot-sky {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ij-sky);
+      display: inline-block;
+    }
+    .top-subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--ij-sky-light);
+    }
+    .progress-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .progress-track {
+      width: 128px;
+      height: 10px;
+      background: var(--ij-bar-track);
+      border: 1px solid rgba(92, 176, 241, 0.55);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ij-sky);
+      transition: width 0.25s ease;
+    }
+    .score-pill {
+      padding: 3px 10px;
+      background: var(--ij-sky);
+      color: var(--ij-navy);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero Stage */
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 16px 42px;
+      background: linear-gradient(112deg, var(--ij-hero-pale) 0%, var(--ij-hero-pale) 38%, var(--ij-hero-base) 38.2%, var(--ij-hero-base) 74%, var(--ij-hero-light) 74.2%, var(--ij-hero-light) 100%);
+    }
+    .ij-checker {
+      position: absolute;
+      pointer-events: none;
+      background-image: repeating-conic-gradient(rgba(127, 182, 236, 0.48) 0% 25%, rgba(255, 255, 255, 0.72) 0% 50%);
+      background-size: 28px 28px;
+    }
+    .checker-tl { top: 0; left: 0; width: 180px; height: 130px; opacity: 0.9; }
+    .checker-br { bottom: 14px; right: 0; width: 170px; height: 130px; opacity: 0.85; }
+    .hero-orb-1 {
+      position: absolute; top: -36px; left: 48px; width: 220px; height: 220px;
+      border-radius: 50%; background: rgba(179, 214, 246, 0.75); border: 4px solid rgba(255,255,255,0.92);
+      pointer-events: none;
+    }
+    .hero-orb-2 {
+      position: absolute; top: 20px; right: 48px; width: 160px; height: 160px;
+      border-radius: 50%; background: rgba(127, 182, 236, 0.65); border: 4px solid rgba(255,255,255,0.92);
+      pointer-events: none;
+    }
+    .hero-squircle {
+      position: absolute; bottom: 38px; left: 34%; width: 62px; height: 62px;
+      border-radius: 16px; background: rgba(127, 182, 236, 0.55); border: 3px solid #fff;
+      transform: rotate(12deg); pointer-events: none;
+    }
+    .hero-sparkle {
+      position: absolute; color: #fff; pointer-events: none;
+    }
+    .hero-frame {
+      position: relative;
+      max-width: 1024px;
+      margin: 0 auto;
+      border: 3px solid var(--ij-white);
+      padding: 26px 28px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .hero-watermark {
+      position: absolute;
+      top: 4px;
+      right: 22px;
+      font-size: clamp(44px, 8vw, 92px);
+      opacity: 0.82;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-left { flex: 1 1 520px; min-width: 0; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ij-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ij-hero-shade);
+      color: var(--ij-white);
+      border: 2.5px solid var(--ij-white);
+      box-shadow: 6px 6px 0 rgba(15, 42, 79, 0.28);
+      transform: rotate(-2deg);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--ij-sky);
+      animation: ijPulse 2s ease-in-out infinite;
+    }
+    .ij-chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--ij-navy);
+      background: var(--ij-white);
+      color: var(--ij-navy);
+      box-shadow: 2px 2px 0 var(--ij-sky);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+    }
+    .hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.8vw, 48px);
+      color: var(--ij-navy);
+    }
+    .hero-title .accent { color: var(--ij-blue); }
+    .hero-title .sub { display: block; font-size: clamp(20px, 3.3vw, 34px); margin-top: 6px; }
+    .hero-desc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ij-navy);
+      background: rgba(255, 255, 255, 0.88);
+      border-left: 4px solid var(--ij-blue);
+      padding: 10px 14px;
+    }
+    .spec-card {
+      flex: 0 0 250px;
+      background: var(--ij-white);
+      border: 2px solid var(--ij-navy);
+      box-shadow: 6px 6px 0 var(--ij-sky);
+      padding: 14px 16px;
+      transform: rotate(1.2deg);
+    }
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ij-navy);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .swatches { display: inline-flex; gap: 4px; }
+    .sw { width: 13px; height: 13px; border: 1.5px solid var(--ij-navy); display: inline-block; }
+    .spec-dl { margin: 0; font-size: 12px; font-weight: 700; }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(15, 42, 79, 0.16);
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row dt { color: var(--ij-muted); }
+    .spec-row dd { margin: 0; color: var(--ij-navy); font-weight: 900; }
+
+    /* Diagonal Cobalt Stitched Ribbon */
+    .ribbon-wrap {
+      overflow: hidden;
+      margin-top: -18px;
+      margin-bottom: 14px;
+      padding: 12px 0;
+    }
+    .ribbon {
+      background: var(--ij-blue);
+      color: var(--ij-white);
+      transform: rotate(-1.3deg) scale(1.03);
+      padding: 9px 0;
+      border-top: 2px solid var(--ij-white);
+      border-bottom: 2px solid var(--ij-white);
+      box-shadow: 0 6px 0 rgba(92, 176, 241, 0.45);
+      position: relative;
+    }
+    .ribbon::before, .ribbon::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.65);
+    }
+    .ribbon::before { top: 4px; }
+    .ribbon::after { bottom: 4px; }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: ijMarquee 26s linear infinite;
+    }
+    .ribbon:hover .marquee-track { animation-play-state: paused; }
+    .marquee-chunk {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 16px;
+    }
+
+    /* Main Content & Cards */
+    .main-wrap {
+      flex: 1;
+      max-width: 1024px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .ij-card {
+      background: var(--ij-white);
+      border: 2px solid var(--ij-navy);
+      box-shadow: 8px 8px 0 var(--ij-sky);
+      padding: 20px 22px;
+    }
+
+    /* Lift Interactive Mechanics */
+    .ij-lift {
+      border: 2px solid var(--ij-navy);
+      border-radius: 0;
+      box-shadow: 3px 3px 0 var(--ij-sky);
+      transition: transform 0.2s cubic-bezier(.22, .61, .36, 1), box-shadow 0.2s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .ij-lift:hover:not(:disabled) {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0 var(--ij-sky);
+    }
+    .ij-lift:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ij-sky);
+      transition-duration: 90ms;
+    }
+    .ij-lift:focus-visible {
+      outline: 3px solid var(--ij-navy);
+      outline-offset: 3px;
+    }
+
+    /* Control Panel */
+    .ctrl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--ij-navy);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .ctrl-title { margin: 2px 0 0; font-size: 20px; font-weight: 900; color: var(--ij-navy); }
+    .mode-switch {
+      display: inline-flex;
+      border: 2px solid var(--ij-navy);
+      background: var(--ij-white);
+    }
+    .mode-btn {
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      border: none;
+      background: var(--ij-white);
+      color: var(--ij-navy);
+    }
+    .mode-btn + .mode-btn { border-left: 2px solid var(--ij-navy); }
+    .mode-btn.is-active { background: var(--ij-navy); color: var(--ij-white); }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: var(--ij-white);
+      color: var(--ij-navy);
+    }
+    .tab-btn.is-active { background: var(--ij-navy); color: var(--ij-white); }
+    .tab-btn.is-accent { background: var(--ij-tint); color: var(--ij-blue); }
+    .tab-btn.is-danger { color: var(--ij-live); }
+
+    /* Dot Navigator */
+    .dot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ij-muted);
+      margin-bottom: 8px;
+    }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .lg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-num {
+      width: 34px;
+      height: 28px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 2px solid var(--ij-navy);
+      background: var(--ij-white);
+      color: var(--ij-navy);
+      transition: transform 0.14s ease;
+    }
+    .nav-num:hover { transform: translateY(-2px); }
+    .nav-num.is-filled { background: var(--ij-sky); color: var(--ij-navy); }
+    .nav-num.is-ok { background: var(--ij-ok); border-color: var(--ij-ok); color: var(--ij-white); }
+    .nav-num.is-ng { background: var(--ij-live); border-color: var(--ij-live); color: var(--ij-white); }
+
+    /* Result Banner */
+    .result-banner {
+      background: var(--ij-blue);
+      color: var(--ij-white);
+      border: 2px solid var(--ij-navy);
+      box-shadow: 8px 8px 0 var(--ij-navy);
+      padding: 22px 24px;
+    }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.32);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .result-score { margin: 4px 0 0; font-size: clamp(26px, 4vw, 38px); color: var(--ij-white); }
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      background: rgba(15, 42, 79, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 12px;
+    }
+    .stat-label { font-size: 12px; font-weight: 700; color: var(--ij-sky-light); }
+    .stat-val { font-size: 22px; font-weight: 900; margin-top: 2px; }
+
+    /* Question Card */
+    .q-list { display: flex; flex-direction: column; gap: 20px; }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(15, 42, 79, 0.22);
+      padding-bottom: 12px;
+    }
+    .q-meta-wrap { display: flex; align-items: center; gap: 14px; }
+    .q-num { font-size: clamp(36px, 5vw, 48px); line-height: 0.9; user-select: none; }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+    .badge {
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid var(--ij-navy);
+    }
+    .badge-mcq { background: var(--ij-tint); color: var(--ij-blue); }
+    .badge-short { background: var(--ij-navy); color: var(--ij-white); }
+    .badge-part { background: var(--ij-white); color: var(--ij-navy); }
+    .badge-ok { background: var(--ij-ok); border-color: var(--ij-ok); color: var(--ij-white); }
+    .badge-ng { background: var(--ij-live); border-color: var(--ij-live); color: var(--ij-white); }
+    .q-source { font-size: 12px; font-weight: 700; color: var(--ij-muted); }
+    .q-text {
+      margin: 14px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ij-navy);
+      line-height: 1.55;
+    }
+
+    /* Choices */
+    .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 2px solid var(--ij-navy);
+      background: var(--ij-white);
+      color: var(--ij-navy);
+      box-shadow: 3px 3px 0 var(--ij-sky-light);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .choice-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ij-sky);
+      background: var(--ij-tint);
+    }
+    .choice-btn.is-selected {
+      background: var(--ij-navy);
+      color: var(--ij-white);
+      box-shadow: 5px 5px 0 var(--ij-sky);
+      transform: translate(-2px, -2px);
+    }
+    .choice-btn.is-correct {
+      background: var(--ij-ok-soft);
+      border-color: var(--ij-ok);
+      color: var(--ij-navy);
+      box-shadow: 5px 5px 0 var(--ij-ok);
+    }
+    .choice-btn.is-wrong {
+      background: var(--ij-live-soft);
+      border-color: var(--ij-live);
+      color: var(--ij-navy);
+      box-shadow: 5px 5px 0 var(--ij-live);
+    }
+
+    /* Short Answer Input */
+    .short-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ij-input {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 2px solid var(--ij-navy);
+      border-radius: 0;
+      background: var(--ij-white);
+      color: var(--ij-navy);
+      box-shadow: 4px 4px 0 var(--ij-sky-light);
+      transition: box-shadow 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+    }
+    .ij-input:focus {
+      outline: none;
+      border-color: var(--ij-blue);
+      box-shadow: 5px 5px 0 var(--ij-sky);
+      transform: translate(-1px, -1px);
+    }
+    .short-actions { display: flex; gap: 8px; }
+    .btn-hint {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--ij-tint);
+      color: var(--ij-blue);
+      white-space: nowrap;
+    }
+    .btn-check {
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--ij-blue);
+      color: var(--ij-white);
+      white-space: nowrap;
+    }
+    .hint-box {
+      margin-top: 10px;
+      background: var(--ij-warn-soft);
+      border: 2px solid var(--ij-warn);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    /* Feedback Box */
+    .feedback {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--ij-navy);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fb-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .fb-ok { color: var(--ij-ok); }
+    .fb-ng { color: var(--ij-live); }
+    .ans-code {
+      display: inline-block;
+      margin-left: 6px;
+      background: var(--ij-tint);
+      border: 1.5px solid var(--ij-navy);
+      padding: 2px 8px;
+      color: var(--ij-blue);
+      font-size: 13px;
+    }
+    .self-ok-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      color: var(--ij-muted);
+    }
+    .self-ok-btn:hover { color: var(--ij-navy); }
+    .exp-box {
+      margin: 0;
+      font-size: 14px;
+      background: var(--ij-tint);
+      border-left: 4px solid var(--ij-blue);
+      padding: 10px 14px;
+    }
+    .trap-box {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #991b1b;
+      background: var(--ij-live-soft);
+      border-left: 4px solid var(--ij-live);
+      padding: 8px 14px;
+    }
+
+    /* Flashcards & Cheat Sheet */
+    .sky-banner {
+      background: var(--ij-sky);
+      border: 2px solid var(--ij-navy);
+      box-shadow: 6px 6px 0 var(--ij-navy);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .flashcard {
+      border: 2px solid var(--ij-navy);
+      background: var(--ij-white);
+      box-shadow: 6px 6px 0 var(--ij-sky);
+      padding: 18px;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.15s ease;
+    }
+    .flashcard:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--ij-sky);
+    }
+    .flashcard.is-flipped {
+      background: var(--ij-navy);
+      color: var(--ij-white);
+      box-shadow: 6px 6px 0 var(--ij-blue);
+    }
+    .fc-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(15, 42, 79, 0.2);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .flashcard.is-flipped .fc-head { border-bottom-color: rgba(255, 255, 255, 0.25); }
+    .fc-q { font-size: 15px; font-weight: 800; line-height: 1.45; }
+    .fc-a { font-size: 15px; font-weight: 900; color: var(--ij-white); margin-top: 6px; line-height: 1.45; }
+    .fc-foot { font-size: 12px; font-weight: 800; margin-top: 12px; color: var(--ij-muted); }
+    .flashcard.is-flipped .fc-foot { color: var(--ij-sky); }
+
+    /* Summary Cheat-Sheet Table */
+    .sheet-table-wrap { overflow-x: auto; }
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      border-top: 2px solid var(--ij-navy);
+    }
+    .sheet-table th, .sheet-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(15, 42, 79, 0.35);
+      vertical-align: top;
+    }
+    .sheet-table th {
+      background: var(--ij-tint);
+      color: var(--ij-blue);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .btn-primary {
+      background: var(--ij-blue);
+      color: var(--ij-white);
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .btn-dark {
+      background: var(--ij-navy);
+      color: var(--ij-white);
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .btn-white {
+      background: var(--ij-white);
+      color: var(--ij-navy);
+      padding: 9px 16px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    /* Footer */
+    .ij-footer {
+      background: var(--ij-blue);
+      color: var(--ij-white);
+      border-top: 2px solid var(--ij-navy);
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 30px 16px 38px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-watermark {
+      position: absolute;
+      bottom: -16px;
+      left: -4px;
+      font-size: clamp(64px, 12vw, 130px);
+      line-height: 0.85;
+      opacity: 0.65;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes ijPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    @keyframes ijMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (max-width: 640px) {
+      .hero-frame { padding: 18px 16px; }
+      .ij-card { padding: 16px; box-shadow: 5px 5px 0 var(--ij-sky); }
+      .spec-card { flex: 1 1 100%; transform: none; }
+      .top-subtitle { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track, .live-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ijou-app">
+
+    <!-- STICKY TOP STATUS BAR -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-group">
+          <span class="ij-brand-pill">
+            <span class="dot-sky"></span>
+            ACTION RPG 1~2
+          </span>
+          <span class="top-subtitle">2학기 2차고사 · UE5 기준</span>
+        </div>
+
+        <div class="progress-group">
+          <span style="color: var(--ij-sky-light); letter-spacing: 0.08em;">PROGRESS</span>
+          <span id="topProgressText" class="ij-mono" style="font-size: 14px;">0 / 30</span>
+          <div class="progress-track">
+            <div id="topProgressBar" class="progress-fill"></div>
+          </div>
+          <span id="topScoreBadge" class="score-pill hidden"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO STAGE -->
+    <section class="hero-stage">
+      <div class="ij-checker checker-tl"></div>
+      <div class="ij-checker checker-br"></div>
+      <div class="hero-orb-1"></div>
+      <div class="hero-orb-2"></div>
+      <div class="hero-squircle"></div>
+
+      <svg class="hero-sparkle" style="top: 34px; right: 32%; width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+      </svg>
+      <svg class="hero-sparkle" style="bottom: 48px; right: 44px; width: 34px; height: 34px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+      </svg>
+
+      <div class="hero-frame">
+        <div class="ij-display ij-outline-white hero-watermark">EXAM 02</div>
+
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-badges">
+              <div class="ij-sticker">
+                <span class="live-dot"></span>
+                LIVE DRILL · UE5 기준 · 이미지 151장 분석
+              </div>
+              <span class="ij-chip">객관식 15</span>
+              <span class="ij-chip">단답형 15</span>
+              <span class="ij-chip">암기카드 24</span>
+            </div>
+
+            <h1 class="ij-display hero-title">
+              UE5 <span class="accent">ActionRPG 1~2</span>
+              <span class="sub">2학기 2차고사 예상 문제 폼</span>
+            </h1>
+
+            <p class="hero-desc">
+              <strong>언리얼 엔진 5 (UE 5.6 수업 기준)</strong>으로 정리한
+              <strong>1편(캐릭터·AnimBP·SpringArm·무기·이동·몽타주)</strong>과
+              <strong>2편(연타 버그 수정·콤보·MenuLevel·쉐이더·DefaultPawn 제거)</strong> 실전 문제 폼입니다.
+              서술형은 <strong>전부 단답형</strong>으로 자동 채점됩니다!
+            </p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <span class="ij-kicker" style="color: var(--ij-blue);">EXAM SPEC</span>
+              <span class="swatches" aria-hidden="true">
+                <span class="sw" style="background: #5cb0f1;"></span>
+                <span class="sw" style="background: #ffffff;"></span>
+                <span class="sw" style="background: #b0cfee;"></span>
+              </span>
+            </div>
+            <dl class="spec-dl">
+              <div class="spec-row"><dt>엔진 기준</dt><dd>Unreal Engine 5 (5.6)</dd></div>
+              <div class="spec-row"><dt>문항</dt><dd>객관식 15 + 단답 15</dd></div>
+              <div class="spec-row"><dt>단답형 채점</dt><dd style="color: var(--ij-blue);">대소문자·공백 유연</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGONAL COBALT STITCHED RIBBON -->
+    <div class="ribbon-wrap">
+      <div class="ribbon">
+        <div class="marquee-track">
+          <span class="marquee-chunk">
+            <span>#UE5_ACTIONRPG_1_2</span><span>✦</span>
+            <span>#단답형_완벽대비</span><span>✦</span>
+            <span>#ALLOW_MULTI_THREADED</span><span>✦</span>
+            <span>#USE_CONTROLLER_ROTATION_YAW</span><span>✦</span>
+            <span>#ONANIMFINISH</span><span>✦</span>
+            <span>#DEFAULT_LIT</span><span>✦</span>
+            <span>#DEFAULT_PAWN_CLASS_NONE</span><span>✦</span>
+          </span>
+          <span class="marquee-chunk" aria-hidden="true">
+            <span>#UE5_ACTIONRPG_1_2</span><span>✦</span>
+            <span>#단답형_완벽대비</span><span>✦</span>
+            <span>#ALLOW_MULTI_THREADED</span><span>✦</span>
+            <span>#USE_CONTROLLER_ROTATION_YAW</span><span>✦</span>
+            <span>#ONANIMFINISH</span><span>✦</span>
+            <span>#DEFAULT_LIT</span><span>✦</span>
+            <span>#DEFAULT_PAWN_CLASS_NONE</span><span>✦</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrap">
+
+      <!-- CONTROL PANEL -->
+      <section class="ij-card">
+        <div class="ctrl-head">
+          <div>
+            <span class="ij-kicker" style="color: var(--ij-blue);">SELECT MODE</span>
+            <h2 class="ctrl-title">풀이 모드 · 단답형 암기 카드 · 핵심 족보</h2>
+          </div>
+
+          <div class="mode-switch">
+            <button id="modeInstantBtn" type="button" onclick="setCheckMode('instant')" class="mode-btn is-active">즉시 채점 모드</button>
+            <button id="modeExamBtn" type="button" onclick="setCheckMode('exam')" class="mode-btn">실전 시험 모드</button>
+          </div>
+        </div>
+
+        <div class="tab-row" role="tablist">
+          <button type="button" data-tab="all" onclick="switchTab('all')" class="tab-btn ij-lift is-active">전체 모의고사 · 30</button>
+          <button type="button" data-tab="mcq" onclick="switchTab('mcq')" class="tab-btn ij-lift">객관식 · 15</button>
+          <button type="button" data-tab="short" onclick="switchTab('short')" class="tab-btn ij-lift">단답형 집중 · 15</button>
+          <button type="button" data-tab="part1" onclick="switchTab('part1')" class="tab-btn ij-lift">1편 (캐릭터·공격) · 18</button>
+          <button type="button" data-tab="part2" onclick="switchTab('part2')" class="tab-btn ij-lift">2편 (버그·메뉴) · 12</button>
+          <button type="button" id="wrongTabBtn" data-tab="wrong" onclick="switchTab('wrong')" class="tab-btn ij-lift is-danger">오답 복습 · 0</button>
+          <button type="button" data-tab="cards" onclick="switchTab('cards')" class="tab-btn ij-lift is-accent">단답형 암기 카드 · 24 ↗</button>
+          <button type="button" data-tab="sheet" onclick="switchTab('sheet')" class="tab-btn ij-lift is-accent">시험 핵심 족보 표 ↗</button>
+        </div>
+
+        <div id="dotNavWrap">
+          <div class="dot-legend">
+            <span>문항 바로가기 (번호 클릭 이동)</span>
+            <div class="legend-items">
+              <span class="legend-item"><span class="lg-dot" style="background:#fff;border:1.5px solid #0f2a4f;"></span>미풀이</span>
+              <span class="legend-item"><span class="lg-dot" style="background:#5cb0f1;border:1.5px solid #0f2a4f;"></span>입력됨</span>
+              <span class="legend-item"><span class="lg-dot" style="background:#0a8754;"></span>정답</span>
+              <span class="legend-item"><span class="lg-dot" style="background:#d7263d;"></span>오답</span>
+            </div>
+          </div>
+          <div id="dotNav" class="dot-grid"></div>
+        </div>
+      </section>
+
+      <!-- RESULT BANNER -->
+      <section id="resultBanner" class="result-banner hidden">
+        <div class="result-top">
+          <div>
+            <span class="ij-kicker" style="color: var(--ij-sky-light);">RESULT REPORT</span>
+            <h2 id="resultHeadline" class="ij-display result-score">0 / 30점</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" onclick="switchTab('wrong')" class="ij-lift btn-white">오답만 다시 풀기 ↗</button>
+            <button type="button" onclick="resetAll()" class="ij-lift btn-dark">처음부터 다시 풀기</button>
+          </div>
+        </div>
+        <div class="result-stats">
+          <div class="stat-box"><div class="stat-label">객관식 (15)</div><div id="statMcq" class="stat-val ij-mono">0 / 15</div></div>
+          <div class="stat-box"><div class="stat-label">단답형 (15)</div><div id="statShort" class="stat-val ij-mono">0 / 15</div></div>
+          <div class="stat-box"><div class="stat-label">1편 정답률</div><div id="statPart1" class="stat-val ij-mono">0%</div></div>
+          <div class="stat-box"><div class="stat-label">2편 정답률</div><div id="statPart2" class="stat-val ij-mono">0%</div></div>
+        </div>
+      </section>
+
+      <!-- QUIZ QUESTIONS -->
+      <section id="quizContainer" class="q-list"></section>
+
+      <!-- FLASHCARDS -->
+      <section id="cardsContainer" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="sky-banner">
+          <div>
+            <span class="ij-kicker" style="color: var(--ij-navy);">FLASHCARDS · 24</span>
+            <h2 style="margin:2px 0 0; font-size:21px; font-weight:900; color:var(--ij-navy);">단답형 초고속 암기 카드 (클릭해서 정답 확인)</h2>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="flipAllCards(true)" class="ij-lift btn-dark">전체 정답 보기</button>
+            <button type="button" onclick="flipAllCards(false)" class="ij-lift btn-white">전체 가리기</button>
+          </div>
+        </div>
+        <div id="flashcardGrid" class="card-grid"></div>
+      </section>
+
+      <!-- SUMMARY CHEAT SHEET -->
+      <section id="sheetContainer" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="sky-banner">
+          <div>
+            <span class="ij-kicker" style="color: var(--ij-navy);">CHEAT SHEET · 1~2편</span>
+            <h2 style="margin:2px 0 0; font-size:21px; font-weight:900; color:var(--ij-navy);">시험 직전 1분 요약 족보 &amp; 블로그 오타 함정표</h2>
+          </div>
+          <button type="button" onclick="switchTab('short')" class="ij-lift btn-dark">단답형 바로 풀기 ↗</button>
+        </div>
+
+        <div class="ij-card">
+          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900;">1. 최우선 단답형 암기 족보</h3>
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead>
+                <tr><th>구분</th><th>출제 포인트</th><th>정확한 단답형 정답</th></tr>
+              </thead>
+              <tbody id="sheetTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ij-card">
+          <h3 style="margin:0 0 12px; font-size:17px; font-weight:900; color:var(--ij-live);">2. 블로그 오타 &amp; 시험 함정 주의보</h3>
+          <div class="sheet-table-wrap">
+            <table class="sheet-table">
+              <thead>
+                <tr><th>항목</th><th>블로그 본문 오타/혼용</th><th>실제 UE5 이미지 / 정식 표기</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>무기 메시</strong></td><td class="ij-mono">SK_Blade_Hatcher02</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">SK_Blade_Hatchet02 (t!)</td></tr>
+                <tr><td><strong>컨트롤러 회전</strong></td><td class="ij-mono">Use Controller Rotation Yar</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">Use Controller Rotation Yaw</td></tr>
+                <tr><td><strong>카메라 종횡비</strong></td><td class="ij-mono">Constrain Aspect Ration</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">Constrain Aspect Ratio</td></tr>
+                <tr><td><strong>이동 애니메이션</strong></td><td class="ij-mono">Sword_Walk_Forward</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">Sword_Run_Forward (실제 그래프)</td></tr>
+                <tr><td><strong>이동 부등호</strong></td><td>코멘트: 0.1보다 크다면</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">이동: &gt;= 0.1 / 정지: &lt;= 0.1</td></tr>
+                <tr><td><strong>2편 커스텀 이벤트</strong></td><td class="ij-mono">OnAnimFinsh (수정부분.PNG)</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">OnAnimFinish</td></tr>
+                <tr><td><strong>UE5 스켈레탈 메시</strong></td><td class="ij-mono">Skeletal Mesh (구표기)</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">Skeletal Mesh Asset (UE5 디테일)</td></tr>
+                <tr><td><strong>UE5 액터 배치</strong></td><td>모드 패널 (구표기)</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">상단 + (빠르게 추가) &gt; 액터 배치</td></tr>
+                <tr><td><strong>카메라만 움직임 ②</strong></td><td>Possess 아님!</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">Set View Target with Blend</td></tr>
+                <tr><td><strong>AnimBP 형변환 입력</strong></td><td>Try Get Pawn Owner 아님!</td><td class="ij-mono" style="color:var(--ij-blue);font-weight:900;">Get Player Character (Player Index = 0)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM ACTION BAR -->
+      <section id="bottomActionBar" class="ij-card bottom-bar">
+        <div style="font-size:13px; font-weight:700; color:var(--ij-muted);">
+          단답형은 대소문자·띄어쓰기 차이를 자동 허용합니다. (입력 후 Enter 키로 바로 채점!)
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" onclick="resetAll()" class="ij-lift btn-white">초기화</button>
+          <button type="button" onclick="gradeAllVisible()" class="ij-lift btn-primary">전체 최종 채점하기 ↗</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="ij-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="ij-kicker" style="color: var(--ij-sky-light);">UE5 ACTION RPG EXAM PREP</div>
+          <div style="font-size: 18px; font-weight: 900; margin-top: 2px;">ActionRPG 1~2 · 2학기 2차고사 완벽 대비 (UE5 기준)</div>
+          <div style="font-size: 12px; color: #dceefc; margin-top: 4px;">Unreal Engine 5 (UE 5.6) · ActionRPG 1~2 핵심 정리 &amp; 실전 모의고사</div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: #dceefc;">
+          <div>오타 주의: SK_Blade_Hatchet02 · Yaw · Ratio</div>
+          <div style="color: var(--ij-sky-light); margin-top: 2px;">시험 대박 나세요! ✦</div>
+        </div>
+      </div>
+      <div class="ij-display ij-outline-footer footer-watermark">ACTIONRPG</div>
+    </footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // PART A: 객관식 (15)
+      {
+        id: 1, type: 'mcq', part: 1,
+        source: '1편 · 이미지 3~9 (BP_Player & BP_PlayerAnim 생성)',
+        question: 'BP_Player와 BP_PlayerAnim을 생성할 때 선택한 부모 클래스 및 타깃 스켈레톤으로 올바르게 짝지어진 것은?',
+        options: [
+          'BP_Player: Pawn / BP_PlayerAnim: AnimInstance / 타깃 스켈레톤: SK_Blade_Hatchet02_Skeleton',
+          'BP_Player: Character / BP_PlayerAnim: AnimInstance / 타깃 스켈레톤: SK_Mannequin_Skeleton',
+          'BP_Player: Character / BP_PlayerAnim: BlueprintFunctionLibrary / 타깃 스켈레톤: SK_CharM_Barbarous',
+          'BP_Player: Actor / BP_PlayerAnim: AnimBlueprintBase / 타깃 스켈레톤: PA_Mannequin_Physics'
+        ],
+        answer: 1,
+        explanation: 'BP_Player는 Character를 부모 클래스로 생성하고, BP_PlayerAnim은 AnimInstance를 부모 클래스, Characters 폴더의 SK_Mannequin_Skeleton을 타깃 스켈레톤으로 지정합니다.'
+      },
+      {
+        id: 2, type: 'mcq', part: 1,
+        source: '1편 · 이미지 12~15 (AnimGraph 경고 해결 & 슬롯)',
+        question: 'BP_PlayerAnim의 AnimGraph에서 Hero 스테이트 머신에 표시되는 WARNING!을 제거하는 방법과, 공격 몽타주 재생을 위해 Hero와 최종 애니메이션 포즈 사이에 추가하는 노드로 옳은 것은?',
+        options: [
+          'Allow Multi Threaded Animation Update를 false로 변경 후 프로젝트 재시작 / \'DefaultSlot\' 슬롯 추가',
+          'Use Multi Threaded Animation Update를 true로 변경 / Blend Poses by Enum 노드 추가',
+          'Force Root Lock을 true로 변경 / Layered Blend Per Bone 노드 추가',
+          'Enable Root Motion을 false로 변경 / Cache Pose 노드 추가'
+        ],
+        answer: 0,
+        explanation: '프로젝트 세팅 > 엔진 - 일반 세팅 > Anim Blueprints의 Allow Multi Threaded Animation Update를 false로 바꾼 뒤 프로젝트를 재시작해야 경고가 사라집니다. 몽타주 출력을 위해 Hero → \'DefaultSlot\' 슬롯(\'DefaultGroup\' 그룹) → 최종 애니메이션 포즈 순서로 연결합니다.'
+      },
+      {
+        id: 3, type: 'mcq', part: 1,
+        source: '1편 · 이미지 18~23 (Hero 스테이트 머신 트랜지션 룰)',
+        question: 'Hero 스테이트 머신의 Anim_Sword_Idle ↔ Sword_Run_Forward 트랜지션 룰 블루프린트 구성으로 옳은 것은?',
+        options: [
+          'Get Player Character → Get Actor Location → VectorLength → == 0.0',
+          'Try Get Pawn Owner → Get Velocity → VectorLength → 이동(>= 0.1) / 정지(<= 0.1)',
+          'Try Get Pawn Owner → Get Forward Vector → Dot Product → > 1.0',
+          'Get Player Controller → Get Input Axis Value → Branch → > 0.5'
+        ],
+        answer: 1,
+        explanation: '실제 이미지에서 Try Get Pawn Owner → Get Velocity → VectorLength 노드 체인을 사용해 Idle→Run은 >= 0.1, Run→Idle(정지 애니메이션)은 <= 0.1 조건을 Can Enter Transition에 연결합니다.',
+        trap: '블로그 코멘트에는 "0.1보다 크다면"이라고 적혀 있지만, 실제 블루프린트 노드 연산자는 >= 0.1(이동)과 <= 0.1(정지)입니다. 또한 본문은 Sword_Walk_Forward라고 적었으나 실제 이미지 연결은 Sword_Run_Forward입니다.'
+      },
+      {
+        id: 4, type: 'mcq', part: 1,
+        source: '1편 · 이미지 25~32 (Mesh 위치/회전 보정)',
+        question: 'BP_Player 뷰포트에서 스켈레탈 메시(SK_CharM_Barbarous)의 발 위치와 정면 방향을 맞추는 방법으로 옳은 것은?',
+        options: [
+          'CapsuleComponent를 위로 올려 캐릭터 발끝에 맞추고, Rotation Z를 90° 회전한다.',
+          'Mesh(상속됨)을 아래로 내리고(Z ≈ -87.48), 파란색 화살표(ArrowComponent) 정면에 맞춰 Rotation Z를 -90.0° 회전한다.',
+          'ArrowComponent를 90° 회전해 캐릭터 얼굴 방향에 맞추고, Mesh 위치는 (0, 0, 0)으로 둔다.',
+          'Mesh(상속됨)의 Rotation X를 -90.0° 회전하고, 바닥 표시 체크를 반드시 켠 상태로 저장한다.'
+        ],
+        answer: 1,
+        explanation: '콜리더가 아닌 Mesh(상속됨)의 위치를 아래(Z ≈ -87.48)로 내려 직교 > 왼쪽(Alt+K) 와이어프레임에서 발을 캡슐 바닥에 맞추고, 파란 화살표(ArrowComponent)가 정면(+X)이므로 Mesh의 Rotation Z를 -90.0° 회전합니다. 바닥 표시 확인 후에는 체크를 해제합니다.'
+      },
+      {
+        id: 5, type: 'mcq', part: 1,
+        source: '1편 · 이미지 45~47 (SpringArm 디테일 빨간 박스)',
+        question: 'BP_Player의 SpringArm 컴포넌트 설정에 대한 설명으로 옳은 것은?',
+        options: [
+          'Do Collision Test가 true이면 카메라 충돌을 무시하고, false이면 Probe Size 범위만큼 충돌한다.',
+          'Use Pawn Control Rotation을 false로 설정해야 캐릭터만 좌/우로 회전하고 카메라는 고정된다.',
+          'Do Collision Test를 false로 하면 카메라 충돌을 하지 않으며, Use Pawn Control Rotation을 true로 해야 캐릭터만 좌/우로 회전한다.',
+          'Camera 컴포넌트는 CapsuleComponent의 직접 자식으로 넣고, Target Arm Length는 0으로 설정한다.'
+        ],
+        answer: 2,
+        explanation: 'Camera는 SpringArm의 자식으로 넣습니다. SpringArm에서 Do Collision Test = false(카메라 충돌 안 함, Probe Size는 충돌 범위), Use Pawn Control Rotation = true(캐릭터만 좌/우 회전; false면 Pawn 기준으로 카메라도 같이 회전)로 설정합니다.'
+      },
+      {
+        id: 6, type: 'mcq', part: 1,
+        source: '1편 · 이미지 50~60 (무기 장착 & 충돌구체)',
+        question: 'BP_Player에 무기(칼)와 타격 판정용 충돌구체를 장착하는 계층 및 설정으로 옳은 것은?',
+        options: [
+          'CapsuleComponent 자식으로 StaticMesh를 추가하고, 소켓 hand_l에 Scale 1.0으로 장착한다.',
+          'Mesh(상속됨) 자식으로 SkeletalMesh를 추가해 부모 소켓 hand_r, 메시 SK_Blade_Hatchet02, 스케일 0.8로 맞추고, 그 자식으로 Sphere 충돌구체를 넣는다.',
+          'SpringArm 자식으로 SkeletalMesh를 추가하고, Sphere 충돌구체는 Mesh(상속됨)의 자식으로 넣는다.',
+          'Mesh(상속됨)의 부모 소켓을 SK_Blade_Hatchet02로 지정하고, CapsuleComponent 스케일을 0.8로 줄인다.'
+        ],
+        answer: 1,
+        explanation: '무기용 SkeletalMesh는 Mesh(상속됨)의 자식으로 추가하고 부모 소켓 = hand_r, Skeletal Mesh = SK_Blade_Hatchet02, Scale = (0.8, 0.8, 0.8)로 설정합니다. 충돌구체(Sphere)는 무기 SkeletalMesh의 자식으로 넣습니다.',
+        trap: '블로그 본문 텍스트에는 SK_Blade_Hatcher02로 오타가 나 있지만, 실제 언리얼 이미지(빨간 박스)의 정식 에셋 이름은 SK_Blade_Hatchet02입니다! (UE5에서는 메시 항목명이 Skeletal Mesh Asset으로 표시됩니다.)'
+      },
+      {
+        id: 7, type: 'mcq', part: 1,
+        source: '1편 · 이미지 61 & 89 (프로젝트 세팅 입력 & 마우스 공격)',
+        question: '1편의 입력 설정(프로젝트 세팅 > 엔진 - 입력) 및 공격 입력 처리에 대한 설명으로 옳지 않은 것은?',
+        options: [
+          'Axis Mappings의 MoveForward에는 W(1.0), S(-1.0)가 설정되어 있다.',
+          'Axis Mappings의 MoveRight에는 D(1.0), A(-1.0)가 설정되어 있다.',
+          'Axis Mappings의 RotateCamera에는 마우스 X(1.0)가 설정되어 있다.',
+          'Action Mappings에 Attack을 등록하고, BP_Player에서 InputAction Attack 노드로 공격을 실행한다.'
+        ],
+        answer: 3,
+        explanation: '이미지 61에서 Action Mappings는 비어 있고 Axis Mappings(MoveForward, MoveRight, RotateCamera)만 등록되어 있습니다. 이미지 89의 공격 이벤트는 InputAction 노드가 아니라 직접 "왼쪽 마우스 버튼(Pressed)" 노드를 사용합니다. (참고: UE5 기본 입력은 Enhanced Input이지만 본 수업 예제는 레거시 Axis Mappings + 직접 마우스 입력을 사용)'
+      },
+      {
+        id: 8, type: 'mcq', part: 1,
+        source: '1편 · 이미지 68 (이동 처리 이벤트 그래프)',
+        question: 'BP_Player 이벤트 그래프의 이동 처리(MoveForward / MoveRight) 로직에 대한 설명으로 옳은 것은?',
+        options: [
+          'Is Attack을 Branch로 검사하여 True일 때만 Add Movement Input을 실행한다.',
+          'Is Attack을 Branch로 검사하여 False일 때만 Add Movement Input을 실행해 공격 중 이동을 막는다.',
+          'Add Controller Yaw Input 노드를 사용해 앞뒤좌우 이동을 처리한다.',
+          'World Direction은 항상 (1.0, 1.0, 1.0)으로 고정하고 Force를 true로 체크한다.'
+        ],
+        answer: 1,
+        explanation: 'MoveForward/MoveRight 입력 축 → Branch(Condition: Is Attack) → False 분기에서만 Add Movement Input을 호출합니다(True는 미연결). MoveForward의 World Direction은 (-5.0, 0, 0), MoveRight는 (0, -5.0, 0)이며 Axis Value를 Scale Value에 연결합니다.'
+      },
+      {
+        id: 9, type: 'mcq', part: 1,
+        source: '1편 · 이미지 69~71 (카메라만 움직이는 문제 2가지 해법)',
+        question: '게임을 실행했을 때 캐릭터가 아니라 카메라가 움직이는 문제를 해결하기 위해 블로그에서 제시한 2가지 방법으로 옳은 것은?',
+        options: [
+          '① Pawn의 Auto Possess Player = Player 0 (AI Disabled, AI Controller Class None) / ② BeginPlay에서 Set View Target with Blend로 Self 지정',
+          '① Camera의 Constrain Aspect Ratio = false / ② BeginPlay에서 Open Level 호출',
+          '① SpringArm의 Inherit Yaw = false / ② Event Tick에서 Set Actor Location 호출',
+          '① Mesh의 Simulate Physics = true / ② BeginPlay에서 Destroy Actor 호출'
+        ],
+        answer: 0,
+        explanation: '첫 번째 방법은 BP_Player(셀프) Details > Pawn에서 Auto Possess Player = Player 0, Auto Possess AI = Disabled, AI Controller Class = None 설정이고, 두 번째 방법은 BeginPlay → Set View Target with Blend(Target: Get Player Controller(0), New View Target: Self)입니다.'
+      },
+      {
+        id: 10, type: 'mcq', part: 1,
+        source: '1편 · 이미지 72~76 (이동 시 캐릭터 회전 안 됨 해결)',
+        question: '이동 시 주인공 캐릭터가 이동 방향으로 회전하지 않는 문제를 해결하기 위한 설정 조합으로 옳은 것은?',
+        options: [
+          'Orient Rotation to Movement = false / Use Controller Rotation Yaw = true',
+          'Orient Rotation to Movement = true (Rotation Rate Z = 500) / Use Controller Rotation Yaw = false',
+          'Use Controller Desired Rotation = true / Use Controller Rotation Pitch = true',
+          'Orient Rotation to Movement = true / Use Controller Rotation Roll = true'
+        ],
+        answer: 1,
+        explanation: 'CharacterMovement(상속됨)에서 Orient Rotation to Movement = true, Rotation Rate Z = 500.0으로 설정하고, 반드시 BP_Player(셀프) > Pawn의 Use Controller Rotation Yaw를 false로 해제해야 캐릭터가 이동 방향으로 회전합니다.'
+      },
+      {
+        id: 11, type: 'mcq', part: 1,
+        source: '1편 · 이미지 94~97 (BP_PlayerAnim 이벤트 그래프)',
+        question: 'BP_PlayerAnim의 이벤트 그래프에서 AnimNotify_OnAttackEndFrame 발생 시 BP_Player의 OnAttackEndFrame 커스텀 이벤트를 호출하기 위해 "BP_Player 에 형변환"의 Object 핀에 연결한 노드는?',
+        options: [
+          'Try Get Pawn Owner',
+          'Get Player Character (Player Index = 0)',
+          'Get Owning Actor',
+          'Get Game Mode'
+        ],
+        answer: 1,
+        explanation: '이미지 96~97을 보면 왼쪽에 기본 노드인 Try Get Pawn Owner가 비활성 상태로 남아 있고, 실제 형변환 Object 핀에는 Get Player Character(Player Index = 0)를 연결하여 BP_Player 에 형변환 → On Attack Start/End Frame을 호출합니다.'
+      },
+      {
+        id: 12, type: 'mcq', part: 2,
+        source: '2편 · 이미지 2~10 (공격 연타 버그 수정)',
+        question: '2편(Step_2)에서 공격 키를 연타할 때마다 공격이 계속 재실행되는 버그의 원인과 해결 방법으로 옳은 것은?',
+        options: [
+          '원인: Play Anim Montage의 In Play Rate가 0이었다 → 해결: 2.0으로 수정',
+          '원인: 공격 중간의 OnAttackEndFrame에서 E_Idle과 IsAttack=false로 초기화했다 → 해결: 타임라인 제일 끝에 OnAnimFinish 노티파이를 추가해 초기화 로직을 이동',
+          '원인: DefaultSlot을 연결하지 않았다 → 해결: Hero 앞에 Slot 노드 추가',
+          '원인: Branch의 True/False 핀이 바뀌었다 → 해결: Is Attack 기본값을 true로 변경'
+        ],
+        answer: 1,
+        explanation: '1편에서는 OnAttackEndFrame(애니메이션 중간)에서 PlayerState1 = E_Idle, IsAttack = false로 초기화해 버려 모션 종료 전 클릭 시 재공격되는 버그가 발생했습니다. 2편에서 AM_Attack_Axe_Montage 제일 끝에 OnAnimFinish 노티파이를 추가하고, 초기화 SET 노드 2개를 OnAnimFinish 이벤트로 옮겨 해결했습니다.'
+      },
+      {
+        id: 13, type: 'mcq', part: 2,
+        source: '2편 · 이미지 11~15 (콤보 기본 설정 & 공격 분기)',
+        question: '2편에서 추가한 콤보 변수와 왼쪽 마우스 버튼(Pressed) → Branch(Is Attack)의 True / False 분기 동작으로 옳은 것은?',
+        options: [
+          '추가 변수: bComboStart(bool), ComboCount(int) / True: E_Skill & bComboStart=true / False: IsAttack=true, E_Attack, Play Anim Montage',
+          '추가 변수: ComboMax(float), IsSkill(bool) / True: E_Idle & IsAttack=false / False: E_Skill & bComboStart=false',
+          '추가 변수: bComboStart(int), ComboCount(bool) / True: Play Anim Montage / False: E_Death',
+          '추가 변수: SkillDelay(float), AttackCount(int) / True: 미연결 / False: E_Run'
+        ],
+        answer: 0,
+        explanation: 'BP_Player에 bComboStart(bool), ComboCount(int)를 추가하고 EM_PlayerState에 E_Skill을 추가합니다. 마우스 클릭 시 공격 중(True)이면 PlayerState1 = E_Skill, bComboStart = true로 바꾸고, 공격 중이 아니면(False) IsAttack = true, PlayerState1 = E_Attack, Play Anim Montage(AM_Attack_Axe_Montage)를 실행합니다.'
+      },
+      {
+        id: 14, type: 'mcq', part: 2,
+        source: '2편 · 이미지 28 & 40~42 (MenuLevel 카메라 & 쉐이더)',
+        question: 'MenuLevel에서 배치한 CameraActor와 배경 Plane 머티리얼(M_UI_IntroBG02) 설정으로 옳은 것은?',
+        options: [
+          'CameraActor: 종횡비 제한(true), 플레이어 자동 활성화(Disabled) / M_UI_IntroBG02: Unlit, Metallic 0, Roughness 0',
+          'CameraActor: 종횡비 제한(false), 플레이어 자동 활성화(Player 0) / M_UI_IntroBG02: Default Lit, Metallic 1.0, Specular 0.5, Roughness 1.0',
+          'CameraActor: Projection Mode Orthographic / M_UI_IntroBG02: Subsurface, Opacity 0.5',
+          'CameraActor: Auto Activate(Player 1) / M_UI_IntroBG02: Translucent, Emissive 연결 해제'
+        ],
+        answer: 1,
+        explanation: 'CameraActor는 Constrain Aspect Ratio(종횡비 제한) = false, Auto Activate for Player = Player 0으로 설정합니다. M_UI_IntroBG02는 셰이딩 모델을 Default Lit으로 변경하고 Texture Sample의 RGB를 Base Color에 연결한 뒤 Metallic = 1.0, Specular = 0.5, Roughness = 1.0으로 설정합니다.'
+      },
+      {
+        id: 15, type: 'mcq', part: 2,
+        source: '2편 · 이미지 48~55 (디폴트 폰 없애기)',
+        question: 'MenuLevel 실행 화면 중앙에 나타나는 검은 원형 물체(DefaultPawn)를 없애기 위한 정확한 절차는?',
+        options: [
+          'Actor를 부모로 BP_NoPawn 생성 → 월드 아웃라이너에서 Delete 키로 삭제',
+          'Game Mode Base를 부모로 BP_UserGameMode 생성 → 프로젝트 세팅 > 맵 & 모드에서 Default GameMode = BP_UserGameMode, Default Pawn Class = None 설정',
+          'Player Controller를 부모로 BP_MenuPC 생성 → CameraActor의 Do Collision Test = false 설정',
+          'Pawn을 부모로 BP_EmptyPawn 생성 → DirectionalLight 모빌리티를 무버블로 변경'
+        ],
+        answer: 1,
+        explanation: '0_UserGame/Blueprints에 Game Mode Base 부모로 BP_UserGameMode를 만든 뒤, 프로젝트 세팅 > 프로젝트 > 맵 & 모드(DefaultEngine.ini)에서 Default GameMode를 BP_UserGameMode로 바꾸고 Default Pawn Class를 None으로 설정하면 실행 시 기본 폰이 스폰되지 않습니다.'
+      },
+
+      // PART B: 단답형 서술형 (15)
+      {
+        id: 16, type: 'short', part: 1,
+        source: '1편 · 이미지 13 (프로젝트 세팅 > Anim Blueprints)',
+        question: 'BP_PlayerAnim의 Hero 스테이트 머신에 뜨는 WARNING!을 없애기 위해 프로젝트 세팅(엔진 - 일반 세팅 > Anim Blueprints)에서 false로 변경 후 프로젝트를 재시작해야 하는 옵션 이름은?',
+        placeholder: '영어 옵션명 입력 (예: Allow Multi ...)',
+        hint: '5단어 영어: A____ M____ T_______ A________ U_____ (thread 검색!)',
+        accepted: ['Allow Multi Threaded Animation Update', 'AllowMultiThreadedAnimationUpdate'],
+        displayAnswer: 'Allow Multi Threaded Animation Update',
+        explanation: '프로젝트 세팅에서 "thread"를 검색해 엔진 - 일반 세팅 > Anim Blueprints의 Allow Multi Threaded Animation Update를 false(체크 해제)로 바꾸고 프로젝트를 재시작하면 경고가 사라집니다.'
+      },
+      {
+        id: 17, type: 'short', part: 1,
+        source: '1편 · 이미지 14~15 (AnimGraph 파이프라인)',
+        question: 'BP_PlayerAnim의 AnimGraph에서 Hero 스테이트 머신과 최종 애니메이션 포즈 사이에 공격 등 애니메이션 몽타주가 재생되도록 연결하는 슬롯 노드 이름은?',
+        placeholder: '노드 이름 입력 (예: Default...)',
+        hint: 'D______S___ (DefaultGroup 그룹의 기본 슬롯)',
+        accepted: ['DefaultSlot', 'Default Slot', "'DefaultSlot' 슬롯", "Slot 'DefaultSlot'", '디폴트 슬롯', '디폴트슬롯'],
+        displayAnswer: 'DefaultSlot (\'DefaultSlot\' 슬롯)',
+        explanation: 'Hero(스테이트 머신) → \'DefaultSlot\' 슬롯(\'DefaultGroup\' 그룹) → 최종 애니메이션 포즈 순으로 연결해야 몽타주 재생 시 스테이트 머신 포즈를 덮어써 출력됩니다.'
+      },
+      {
+        id: 18, type: 'short', part: 1,
+        source: '1편 · 이미지 20~23 (트랜지션 룰 그래프)',
+        question: 'Idle ↔ Run 트랜지션 룰에서 Try Get Pawn Owner → Get Velocity로 얻은 속도 벡터(Vector)의 크기(속력, Float)를 구해 0.1과 비교하기 위해 연결하는 수학 노드 이름은?',
+        placeholder: '노드 이름 입력 (예: Vector...)',
+        hint: 'V_____L_____ (또는 언리얼 툴팁 수식 V____)',
+        accepted: ['VectorLength', 'Vector Length', 'VSize'],
+        displayAnswer: 'VectorLength (수식: VSize)',
+        explanation: 'Try Get Pawn Owner → Get Velocity(Vector 반환) → VectorLength(Float 속력 반환) → >= 0.1(이동) / <= 0.1(정지) → Can Enter Transition 구조입니다.'
+      },
+      {
+        id: 19, type: 'short', part: 1,
+        source: '1편 · 이미지 47 (SpringArm Camera Settings)',
+        question: 'SpringArm의 Camera Settings에서 캐릭터만 좌/우로 회전하고 카메라는 Pawn을 따라 같이 회전하지 않게 하려면 어떤 옵션을 true로 설정해야 하는가? (영어 옵션명)',
+        placeholder: '영어 옵션명 입력 (예: Use Pawn ...)',
+        hint: '4단어 영어: U__ P___ C______ R_______',
+        accepted: ['Use Pawn Control Rotation', 'UsePawnControlRotation'],
+        displayAnswer: 'Use Pawn Control Rotation',
+        explanation: 'Use Pawn Control Rotation = true로 설정해야 캐릭터만 좌/우로 회전합니다. false면 Pawn을 기준으로 카메라도 같이 회전합니다. (참고: 카메라 충돌 여부는 Do Collision Test = false)'
+      },
+      {
+        id: 20, type: 'short', part: 1,
+        source: '1편 · 이미지 53~55 (무기 부모 소켓)',
+        question: 'PA_Mannequin_Physics의 스켈레톤 트리(clavicle_r → upperarm_r → lowerarm_r → ?)에서 확인하여 무기 SkeletalMesh(SK_Blade_Hatchet02)의 "부모 소켓(Parent Socket)"에 입력한 오른손 본 이름은?',
+        placeholder: '본 이름 입력 (소문자 + 언더바)',
+        hint: 'h___ _ (오른손 본, 총 6글자)',
+        accepted: ['hand_r', 'hand r'],
+        displayAnswer: 'hand_r',
+        explanation: '스켈레톤 트리에서 clavicle_r → upperarm_r → lowerarm_r 아래의 hand_r을 확인해 무기 SkeletalMesh의 부모 소켓(Parent Socket)에 hand_r을 입력합니다.'
+      },
+      {
+        id: 21, type: 'short', part: 1,
+        source: '1편 · 이미지 56~57 (칼 위치 조정용 애니메이션 모드)',
+        question: 'BP_Player에서 손에 장착한 칼의 위치를 정확히 맞추기 위해 Mesh(상속됨)의 Animation Mode를 일시적으로 변경하는 모드 이름은? (영어)',
+        placeholder: '영어 모드명 입력 (예: Use Animation ...)',
+        hint: '3단어 영어: U__ A________ A____',
+        accepted: ['Use Animation Asset', 'UseAnimationAsset'],
+        displayAnswer: 'Use Animation Asset',
+        explanation: '평소에는 Use Animation Blueprint(Anim Class: BP_PlayerAnim)를 쓰지만, 칼 위치를 정교하게 잡을 때 Mesh의 Animation Mode를 Use Animation Asset으로 바꿔 자세를 고정한 뒤 조정합니다.'
+      },
+      {
+        id: 22, type: 'short', part: 1,
+        source: '1편 · 이미지 71 (카메라만 움직임 2번째 해법)',
+        question: '실행 시 캐릭터가 아닌 카메라가 움직이는 문제의 [두 번째 방법(블루프린트)]에서 BeginPlay 이벤트에 연결하여 Player Controller의 시점을 Self(BP_Player)로 전환하는 노드 이름은?',
+        placeholder: '노드 이름 입력 (예: Set View ...)',
+        hint: '5단어 영어: S__ V___ T_____ w___ B____',
+        accepted: ['Set View Target with Blend', 'SetViewTargetWithBlend'],
+        displayAnswer: 'Set View Target with Blend',
+        explanation: 'BeginPlay → Set View Target with Blend 노드에 Target = Get Player Controller(0), New View Target = Self를 연결합니다. (첫 번째 방법은 Pawn의 Auto Possess Player = Player 0)'
+      },
+      {
+        id: 23, type: 'short', part: 1,
+        source: '1편 · 이미지 73~74 (CharacterMovement 회전 설정)',
+        question: '이동 시 주인공 캐릭터가 이동 방향을 바라보며 회전하도록 CharacterMovement(상속됨)의 Rotation Settings에서 true로 체크하는 옵션 이름은? (영어)',
+        placeholder: '영어 옵션명 입력 (예: Orient ...)',
+        hint: '4단어 영어: O_____ R_______ t_ M_______',
+        accepted: ['Orient Rotation to Movement', 'OrientRotationToMovement'],
+        displayAnswer: 'Orient Rotation to Movement',
+        explanation: 'CharacterMovement(상속됨) > Character Movement (Rotation Settings)에서 Orient Rotation to Movement = true로 설정하고, 회전 속도(Rotation Rate Z)를 기본 360에서 500으로 올립니다.'
+      },
+      {
+        id: 24, type: 'short', part: 1,
+        source: '1편 · 이미지 75~76 (BP_Player Pawn 회전 설정)',
+        question: 'Orient Rotation to Movement를 true로 설정한 뒤, 캐릭터가 실제로 이동 방향으로 회전하게 하려면 BP_Player(셀프)의 Pawn 카테고리에서 반드시 false로 해제해야 하는 옵션 이름은?',
+        placeholder: '영어 옵션명 입력 (예: Use Controller ...)',
+        hint: '4단어 영어: U__ C_________ R_______ Y__',
+        accepted: ['Use Controller Rotation Yaw', 'UseControllerRotationYaw', 'Use Controller Rotation Yar'],
+        displayAnswer: 'Use Controller Rotation Yaw',
+        explanation: 'BP_Player(셀프) Details > Pawn의 Use Controller Rotation Yaw가 기본 true로 되어 있어 컨트롤러 회전각에 고정되므로, 반드시 false로 꺼야 이동 방향으로 회전합니다.',
+        trap: '블로그 텍스트에는 "Use Controller Rotation Yar"라고 오타가 있지만 실제 UE5 이미지와 정식 스펠링은 Yaw입니다!'
+      },
+      {
+        id: 25, type: 'short', part: 1,
+        source: '1편 · 이미지 78 (CharacterMovement: Walking 빨간 박스)',
+        question: '1편에서 캐릭터의 이동 속도를 높이기 위해 CharacterMovement > Character Movement: Walking의 Max Walk Speed(기본값 600)를 몇으로 수정했는가? (숫자 입력)',
+        placeholder: '숫자 입력 (예: 800)',
+        hint: '세 자리 숫자 (기본값 600에서 +200 증가)',
+        accepted: ['800', '800.0', '800.00'],
+        displayAnswer: '800 (800.0)',
+        explanation: '이미지 78의 빨간 박스에서 Max Walk Speed를 기본 600.0에서 800.0으로 증가시켰습니다. (참고: 회전 속도 Rotation Rate Z = 500, 캡슐 스케일 = 1.5, 칼 스케일 = 0.8, 그림자 스케일 = 7)'
+      },
+      {
+        id: 26, type: 'short', part: 2,
+        source: '2편 · 이미지 2~10 (공격 연타 버그 수정 노티파이)',
+        question: '2편에서 공격 연타 버그를 수정하기 위해 AM_Attack_Axe_Montage 타임라인 제일 끝에 새로 추가하고, E_Idle 및 IsAttack=false 초기화 로직을 옮겨 담은 노티파이 이름은?',
+        placeholder: '노티파이 이름 입력 (예: OnAnim...)',
+        hint: 'O_A___F_____ (12글자)',
+        accepted: ['OnAnimFinish', 'AnimNotify_OnAnimFinish', 'On Anim Finish', 'OnAnimFinsh'],
+        displayAnswer: 'OnAnimFinish',
+        explanation: 'AM_Attack_Axe_Montage 제일 끝에 OnAnimFinish 노티파이를 추가하고, BP_PlayerAnim에서 AnimNotify_OnAnimFinish → Cast To BP_Player → OnAnimFinish를 호출해 모션 종료 시점에 상태를 초기화합니다.',
+        trap: '이미지 7(수정부분.PNG)에서 작성자가 OnAnimFinsh로 오타를 냈지만, 노티파이 이름(이미지 3~4)과 호출 노드(이미지 10)의 정식 표기는 OnAnimFinish입니다.'
+      },
+      {
+        id: 27, type: 'short', part: 2,
+        source: '2편 · 이미지 12 (EM_PlayerState 열거형)',
+        question: '2편에서 콤보/스킬 처리를 위해 EM_PlayerState 열거형(기존: E_Idle, E_Run, E_Attack, E_Death)의 5번째 항목으로 새로 추가한 상태 이름은?',
+        placeholder: '열거형 항목명 입력 (예: E_...)',
+        hint: 'E_S____ (언더바 포함)',
+        accepted: ['E_Skill', 'ESkill'],
+        displayAnswer: 'E_Skill',
+        explanation: 'EM_PlayerState에 E_Skill을 추가해 총 5개(E_Idle, E_Run, E_Attack, E_Death, E_Skill)로 확장하고, 공격 중(Is Attack == true) 마우스 클릭 시 E_Skill 상태와 bComboStart = true로 전환합니다.'
+      },
+      {
+        id: 28, type: 'short', part: 2,
+        source: '2편 · 이미지 27~28 (MenuLevel CameraActor)',
+        question: 'MenuLevel의 CameraActor에서 화면 비율에 따른 검은 띠(레터박스) 제한을 풀기 위해 false로 체크 해제하는 카메라 옵션의 영어(또는 한글) 이름은?',
+        placeholder: '옵션명 입력 (영어 또는 한글)',
+        hint: '영어: C________ A_____ R____ / 한글: ㅈㅎㅂ ㅈㅎ',
+        accepted: ['Constrain Aspect Ratio', 'ConstrainAspectRatio', '종횡비 제한', '종횡비제한', 'Constrain Aspect Ration'],
+        displayAnswer: 'Constrain Aspect Ratio (종횡비 제한)',
+        explanation: 'CameraActor > 카메라 옵션의 Constrain Aspect Ratio(종횡비 제한)를 false로 해제하고, 플레이어 자동 활성화(Auto Activate for Player)를 Player 0으로 설정합니다.',
+        trap: '블로그 본문에는 "Constrain Aspect Ration"으로 오타가 있지만 정식 표기는 Ratio입니다!'
+      },
+      {
+        id: 29, type: 'short', part: 2,
+        source: '2편 · 이미지 40~41 (M_UI_IntroBG02 머티리얼 빨간 박스)',
+        question: 'MenuLevel 배경 Plane 머티리얼(M_UI_IntroBG02)에서 조명 반사와 BaseColor·Metallic(1)·Specular(0.5)·Roughness(1)를 활성화하기 위해 변경한 셰이딩 모델(Shading Model)은?',
+        placeholder: '셰이딩 모델 입력 (예: Default ...)',
+        hint: '2단어 영어: D______ L__',
+        accepted: ['Default Lit', 'DefaultLit'],
+        displayAnswer: 'Default Lit',
+        explanation: '이미지 40의 빨간 박스처럼 머티리얼의 셰이딩 모델을 Default Lit으로 설정해야 BaseColor, Metallic(1.0), Specular(0.5), Roughness(1.0) 핀이 활성화되어 PointLight 빛이 정상 반사됩니다.'
+      },
+      {
+        id: 30, type: 'short', part: 2,
+        source: '2편 · 이미지 53~54 (프로젝트 세팅 > 맵 & 모드)',
+        question: 'MenuLevel 실행 시 중앙의 DefaultPawn을 없애기 위해 프로젝트 세팅 > 맵 & 모드에서 Default GameMode를 BP_UserGameMode로 설정한 뒤, None으로 변경해야 하는 항목 이름은?',
+        placeholder: '영어 항목명 입력 (예: Default Pawn ...)',
+        hint: '3단어 영어: D______ P___ C____',
+        accepted: ['Default Pawn Class', 'DefaultPawnClass'],
+        displayAnswer: 'Default Pawn Class',
+        explanation: 'Default Pawn Class는 "레벨 실행 시 기본으로 스폰될 폰을 연결하는 항목"입니다. Game Mode Base 부모로 BP_UserGameMode를 만든 뒤 프로젝트 세팅 > 맵 & 모드에서 Default Pawn Class를 None으로 설정하면 DefaultPawn이 사라집니다.'
+      }
+    ];
+
+    const FLASHCARDS = [
+      { tag: '1편 · 클래스', q: 'BP_Player 부모 클래스 / BP_PlayerAnim 부모 클래스', a: 'Character / AnimInstance' },
+      { tag: '1편 · 스켈레톤', q: 'BP_PlayerAnim의 타깃 스켈레톤 (Characters 폴더)', a: 'SK_Mannequin_Skeleton' },
+      { tag: '1편 · 경고제거', q: 'Hero 스테이트 머신 WARNING! 제거 옵션 (+ 재시작)', a: 'Allow Multi Threaded Animation Update = false' },
+      { tag: '1편 · 몽타주', q: 'Hero와 최종 애니메이션 포즈 사이에 추가하는 노드', a: "'DefaultSlot' 슬롯 ('DefaultGroup' 그룹)" },
+      { tag: '1편 · 트랜지션', q: 'Idle ↔ Run 트랜지션 룰 노드 체인과 조건값', a: 'Try Get Pawn Owner → Get Velocity → VectorLength → >= 0.1 / <= 0.1' },
+      { tag: '1편 · 정면보정', q: '정면 기준 파란 화살표 컴포넌트 & Mesh 회전값', a: 'ArrowComponent / Mesh Rotation Z = -90.0°' },
+      { tag: '1편 · 메쉬/그림자', q: '주인공 스켈레탈 메시 / 바닥 그림자 메시 & 스케일', a: 'SK_CharM_Barbarous / SM_CharM_Shadow (7, 7, 7)' },
+      { tag: '1편 · SpringArm', q: '카메라 충돌 비활성화 옵션 & 충돌 범위 옵션', a: 'Do Collision Test = false / Probe Size (100.0)' },
+      { tag: '1편 · SpringArm', q: '캐릭터만 좌/우 회전하고 카메라 고정되게 하는 옵션', a: 'Use Pawn Control Rotation = true' },
+      { tag: '1편 · 무기장착', q: '칼 SkeletalMesh의 부모 / 부모 소켓 / 메시 / 스케일', a: 'Mesh(상속됨) / hand_r / SK_Blade_Hatchet02 / 0.8' },
+      { tag: '1편 · 무기조정', q: '칼 위치 조정 시 Mesh Animation Mode 임시 변경값', a: 'Use Animation Asset' },
+      { tag: '1편 · 충돌체', q: '칼날 충돌구체 컴포넌트 & 부모 컴포넌트', a: 'Sphere (Sphere Collision) — 무기 SkeletalMesh의 자식' },
+      { tag: '1편 · 키매핑', q: 'Axis Mappings 3종 (엔진 - 입력)', a: 'MoveForward (W:1, S:-1) / MoveRight (D:1, A:-1) / RotateCamera (마우스 X:1)' },
+      { tag: '1편 · 빙의①', q: '카메라만 움직임 해결 ① (BP_Player Pawn 디테일 3개)', a: 'Auto Possess Player = Player 0 / Auto Possess AI = Disabled / AI Controller Class = None' },
+      { tag: '1편 · 빙의②', q: '카메라만 움직임 해결 ② (BeginPlay 블루프린트 노드)', a: 'Set View Target with Blend (Target: Get Player Controller 0, New View Target: Self)' },
+      { tag: '1편 · 회전해결', q: '이동 시 캐릭터 회전 안 됨 해결 2가지 필수 설정', a: 'CharacterMovement: Orient Rotation to Movement = true (Rate Z 500) + Pawn: Use Controller Rotation Yaw = false' },
+      { tag: '1편 · 수치암기', q: '캡슐 스케일 / 이동 속도(Max Walk Speed) / 회전 속도(Z)', a: 'Capsule Scale = 1.5 / Max Walk Speed = 800.0 / Rotation Rate Z = 500.0' },
+      { tag: '1편 · 공격노드', q: '공격 몽타주 재생 노드 & AnimBP 형변환 Object 노드', a: 'Play Anim Montage (타깃: Character) / Get Player Character (Index 0)' },
+      { tag: '2편 · 버그수정', q: '공격 연타 버그 수정용 새 노티파이 & 배치 위치', a: 'OnAnimFinish — 타임라인 제일 끝 (E_Idle, IsAttack=false 이동)' },
+      { tag: '2편 · 콤보/상태', q: '2편 추가 콤보 변수 2개 & EM_PlayerState 5번째 항목', a: 'bComboStart (bool), ComboCount (int) / E_Skill' },
+      { tag: '2편 · 메뉴레벨', q: 'MenuLevel 생성 템플릿 / 저장 경로 / 배치 액터 4종', a: '빈 레벨(Empty Level) / 0_UserGame/Maps / DirectionalLight, CameraActor, Plane, PointLight' },
+      { tag: '2편 · 메뉴카메라', q: 'MenuLevel CameraActor 핵심 설정 2가지', a: 'Constrain Aspect Ratio(종횡비 제한) = false / Auto Activate for Player = Player 0' },
+      { tag: '2편 · 쉐이더/이펙트', q: 'M_UI_IntroBG02 셰이딩 모델 & 3대 수치 / 파티클 2종', a: 'Default Lit (Metallic 1, Specular 0.5, Roughness 1) / P_Fire_NeverEnding, P_Title_Main_Effect' },
+      { tag: '2편 · 디폴트폰', q: 'DefaultPawn 제거 3단계 (부모 / 메뉴 / 항목=값)', a: 'Game Mode Base (BP_UserGameMode) → 프로젝트 세팅 > 맵 & 모드 → Default Pawn Class = None' }
+    ];
+
+    let currentTab = 'all';
+    let checkMode = 'instant';
+    const answers = {};
+    const graded = {};
+    const hintsShown = {};
+    const flippedCards = {};
+    let hasFinalGraded = false;
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().replace(/['"`“”‘’()\[\]{}]/g, '').replace(/[\s_\-:]+/g, '').trim();
+    }
+
+    function evaluateQuestion(q) {
+      const val = answers[q.id];
+      if (q.type === 'mcq') {
+        if (val === undefined || val === null) return null;
+        return val === q.answer;
+      }
+      if (!val || !String(val).trim()) return null;
+      const normUser = normalizeText(val);
+      return q.accepted.some(acc => normalizeText(acc) === normUser);
+    }
+
+    function getFilteredQuestions() {
+      if (currentTab === 'mcq') return QUESTIONS.filter(q => q.type === 'mcq');
+      if (currentTab === 'short') return QUESTIONS.filter(q => q.type === 'short');
+      if (currentTab === 'part1') return QUESTIONS.filter(q => q.part === 1);
+      if (currentTab === 'part2') return QUESTIONS.filter(q => q.part === 2);
+      if (currentTab === 'wrong') return QUESTIONS.filter(q => graded[q.id] === false);
+      return QUESTIONS;
+    }
+
+    function renderAll() {
+      updateHeaderAndTabs();
+      renderDotNav();
+      const quizEl = document.getElementById('quizContainer');
+      const cardsEl = document.getElementById('cardsContainer');
+      const sheetEl = document.getElementById('sheetContainer');
+      const bottomEl = document.getElementById('bottomActionBar');
+      const dotEl = document.getElementById('dotNavWrap');
+
+      quizEl.classList.add('hidden');
+      cardsEl.classList.add('hidden');
+      sheetEl.classList.add('hidden');
+      bottomEl.classList.add('hidden');
+      dotEl.classList.add('hidden');
+
+      if (currentTab === 'cards') {
+        cardsEl.classList.remove('hidden');
+        renderFlashcards();
+      } else if (currentTab === 'sheet') {
+        sheetEl.classList.remove('hidden');
+        renderSheet();
+      } else {
+        quizEl.classList.remove('hidden');
+        bottomEl.classList.remove('hidden');
+        dotEl.classList.remove('hidden');
+        renderQuestions();
+      }
+      renderResultBanner();
+    }
+
+    function updateHeaderAndTabs() {
+      const answeredCount = QUESTIONS.filter(q => {
+        const v = answers[q.id];
+        return q.type === 'mcq' ? v !== undefined : Boolean(v && String(v).trim());
+      }).length;
+      document.getElementById('topProgressText').textContent = `${answeredCount} / ${QUESTIONS.length}`;
+      document.getElementById('topProgressBar').style.width = `${Math.round((answeredCount / QUESTIONS.length) * 100)}%`;
+
+      const wrongCount = QUESTIONS.filter(q => graded[q.id] === false).length;
+      document.getElementById('wrongTabBtn').textContent = `오답 복습 · ${wrongCount}`;
+
+      const gradedCount = Object.keys(graded).length;
+      const correctCount = Object.values(graded).filter(Boolean).length;
+      const scoreBadge = document.getElementById('topScoreBadge');
+      if (gradedCount > 0) {
+        scoreBadge.classList.remove('hidden');
+        scoreBadge.textContent = `정답 ${correctCount}/${gradedCount}`;
+      } else {
+        scoreBadge.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('is-active');
+        if (btn.dataset.tab === currentTab) btn.classList.add('is-active');
+      });
+
+      document.getElementById('modeInstantBtn').classList.toggle('is-active', checkMode === 'instant');
+      document.getElementById('modeExamBtn').classList.toggle('is-active', checkMode === 'exam');
+    }
+
+    function renderDotNav() {
+      const list = getFilteredQuestions();
+      const wrap = document.getElementById('dotNav');
+      if (list.length === 0) {
+        wrap.innerHTML = '<span style="font-size:12px;color:var(--ij-muted);">표시할 문항이 없습니다.</span>';
+        return;
+      }
+      wrap.innerHTML = list.map(q => {
+        const isGraded = graded[q.id] !== undefined;
+        const hasAns = q.type === 'mcq' ? answers[q.id] !== undefined : Boolean(answers[q.id] && String(answers[q.id]).trim());
+        let cls = '';
+        if (isGraded) cls = graded[q.id] ? 'is-ok' : 'is-ng';
+        else if (hasAns) cls = 'is-filled';
+        const num = String(q.id).padStart(2, '0');
+        return `<button type="button" onclick="scrollToQ(${q.id})" class="nav-num ij-mono ${cls}" title="${num}번 문항">${num}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById('quizContainer');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="ij-card" style="text-align:center; padding:36px 20px;">
+            <div class="ij-display ij-outline-sky" style="font-size:48px;">CLEAR!</div>
+            <p style="font-size:16px;font-weight:900;margin:10px 0 4px;">현재 오답 문항이 없습니다.</p>
+            <p style="font-size:13px;color:var(--ij-muted);margin:0 0 16px;">문제를 먼저 채점하거나 전체 모의고사 탭으로 이동해 보세요.</p>
+            <button type="button" onclick="switchTab('all')" class="ij-lift btn-dark">전체 모의고사 보기 ↗</button>
+          </div>`;
+        return;
+      }
+
+      const letters = ['①', '②', '③', '④'];
+      container.innerHTML = list.map(q => {
+        const num = String(q.id).padStart(2, '0');
+        const isGraded = graded[q.id] !== undefined;
+        const isCorrect = graded[q.id] === true;
+        const partLabel = q.part === 1 ? '1편 · 캐릭터/공격' : '2편 · 버그/메뉴';
+        const typeLabel = q.type === 'mcq' ? '객관식' : '단답형 서술형';
+        const typeCls = q.type === 'mcq' ? 'badge-mcq' : 'badge-short';
+        const statusHtml = isGraded
+          ? (isCorrect ? '<span class="badge badge-ok">✓ 정답</span>' : '<span class="badge badge-ng">✕ 오답</span>')
+          : '';
+
+        let bodyHtml = '';
+        if (q.type === 'mcq') {
+          bodyHtml = '<div class="choices">' + q.options.map((opt, idx) => {
+            const selected = answers[q.id] === idx;
+            let st = '';
+            if (isGraded) {
+              if (idx === q.answer) st = 'is-correct';
+              else if (selected && idx !== q.answer) st = 'is-wrong';
+            } else if (selected) st = 'is-selected';
+            return `<button type="button" onclick="selectMcq(${q.id}, ${idx})" class="choice-btn ${st}">
+              <span class="ij-mono" style="font-weight:900;flex-shrink:0;">${letters[idx]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>`;
+          }).join('') + '</div>';
+        } else {
+          const curVal = answers[q.id] || '';
+          const hintVisible = Boolean(hintsShown[q.id]);
+          bodyHtml = `
+            <div class="short-row">
+              <input id="input-${q.id}" type="text" value="${escapeAttr(curVal)}"
+                placeholder="${escapeAttr(q.placeholder)}"
+                oninput="updateShort(${q.id}, this.value)"
+                onkeydown="if(event.key==='Enter'){ event.preventDefault(); gradeSingle(${q.id}); }"
+                class="ij-input ij-mono" autocomplete="off" spellcheck="false" />
+              <div class="short-actions">
+                <button type="button" onclick="toggleHint(${q.id})" class="ij-lift btn-hint">${hintVisible ? '힌트 숨기기' : '힌트 보기'}</button>
+                <button type="button" onclick="gradeSingle(${q.id})" class="ij-lift btn-check">채점 확인 ↗</button>
+              </div>
+            </div>
+            ${hintVisible ? `<div class="hint-box"><strong>[HINT]</strong> ${escapeHtml(q.hint)}</div>` : ''}`;
+        }
+
+        const feedbackHtml = isGraded ? `
+          <div class="feedback">
+            <div class="fb-top">
+              <div class="${isCorrect ? 'fb-ok' : 'fb-ng'}">
+                ${isCorrect ? '정확합니다!' : '다시 확인해 보세요.'}
+                ${q.type === 'short' ? `<span style="color:var(--ij-navy);margin-left:8px;">정답:<code class="ans-code ij-mono">${escapeHtml(q.displayAnswer)}</code></span>` : ''}
+              </div>
+              ${q.type === 'short' && !isCorrect ? `<button type="button" onclick="markSelfCorrect(${q.id})" class="self-ok-btn">내 답을 정답으로 인정하기</button>` : ''}
+            </div>
+            <p class="exp-box"><strong>해설:</strong> ${escapeHtml(q.explanation)}</p>
+            ${q.trap ? `<p class="trap-box">⚠ 블로그 함정 주의: ${escapeHtml(q.trap)}</p>` : ''}
+          </div>` : '';
+
+        return `
+          <article id="q-card-${q.id}" class="ij-card">
+            <div class="q-head">
+              <div class="q-meta-wrap">
+                <span class="ij-display ij-outline-sky q-num">${num}</span>
+                <div>
+                  <div class="q-badges">
+                    <span class="badge ${typeCls}">${typeLabel}</span>
+                    <span class="badge badge-part">${partLabel}</span>
+                    ${statusHtml}
+                  </div>
+                  <div class="q-source">${escapeHtml(q.source)}</div>
+                </div>
+              </div>
+              ${q.type === 'mcq' && checkMode === 'exam' && !isGraded ? `<button type="button" onclick="gradeSingle(${q.id})" class="self-ok-btn" style="color:var(--ij-blue);">이 문제만 채점</button>` : ''}
+            </div>
+            <h3 class="q-text">${escapeHtml(q.question)}</h3>
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>`;
+      }).join('');
+    }
+
+    function renderFlashcards() {
+      document.getElementById('flashcardGrid').innerHTML = FLASHCARDS.map((card, i) => {
+        const isFlipped = Boolean(flippedCards[i]);
+        const idxStr = String(i + 1).padStart(2, '0');
+        return `
+          <div onclick="toggleCard(${i})" class="flashcard ${isFlipped ? 'is-flipped' : ''}">
+            <div class="fc-head">
+              <span style="color:${isFlipped ? 'var(--ij-sky)' : 'var(--ij-blue)'};">${escapeHtml(card.tag)}</span>
+              <span class="ij-mono" style="color:${isFlipped ? 'var(--ij-sky-light)' : 'var(--ij-muted)'};">#${idxStr} · ${isFlipped ? 'ANSWER' : 'QUESTION'}</span>
+            </div>
+            ${isFlipped ? `
+              <div>
+                <div style="font-size:12px;color:var(--ij-sky-light);font-weight:700;">${escapeHtml(card.q)}</div>
+                <div class="fc-a ij-mono">${escapeHtml(card.a)}</div>
+              </div>` : `
+              <div class="fc-q">${escapeHtml(card.q)}</div>`}
+            <div class="fc-foot">${isFlipped ? '클릭하면 질문으로 돌아갑니다 ↺' : '클릭해서 단답형 정답 확인 ↗'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderSheet() {
+      document.getElementById('sheetTableBody').innerHTML = FLASHCARDS.map(c => `
+        <tr>
+          <td style="white-space:nowrap;font-weight:900;color:var(--ij-blue);">${escapeHtml(c.tag)}</td>
+          <td style="font-weight:700;">${escapeHtml(c.q)}</td>
+          <td class="ij-mono" style="font-weight:900;color:var(--ij-navy);">${escapeHtml(c.a)}</td>
+        </tr>`).join('');
+    }
+
+    function renderResultBanner() {
+      const banner = document.getElementById('resultBanner');
+      if (!hasFinalGraded) { banner.classList.add('hidden'); return; }
+      banner.classList.remove('hidden');
+      const totalCorrect = QUESTIONS.filter(q => graded[q.id] === true).length;
+      const mcqCorrect = QUESTIONS.filter(q => q.type === 'mcq' && graded[q.id] === true).length;
+      const shortCorrect = QUESTIONS.filter(q => q.type === 'short' && graded[q.id] === true).length;
+      const p1 = QUESTIONS.filter(q => q.part === 1);
+      const p2 = QUESTIONS.filter(q => q.part === 2);
+      const p1Ok = p1.filter(q => graded[q.id] === true).length;
+      const p2Ok = p2.filter(q => graded[q.id] === true).length;
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+      document.getElementById('resultHeadline').textContent = `${totalCorrect} / ${QUESTIONS.length}문항 정답 (${pct}점)`;
+      document.getElementById('statMcq').textContent = `${mcqCorrect} / 15`;
+      document.getElementById('statShort').textContent = `${shortCorrect} / 15`;
+      document.getElementById('statPart1').textContent = `${Math.round((p1Ok / p1.length) * 100)}%`;
+      document.getElementById('statPart2').textContent = `${Math.round((p2Ok / p2.length) * 100)}%`;
+    }
+
+    function switchTab(tab) { currentTab = tab; renderAll(); }
+    function setCheckMode(mode) { checkMode = mode; updateHeaderAndTabs(); renderQuestions(); }
+    function selectMcq(id, idx) {
+      answers[id] = idx;
+      const q = QUESTIONS.find(x => x.id === id);
+      if (checkMode === 'instant') graded[id] = evaluateQuestion(q);
+      else delete graded[id];
+      renderAll();
+    }
+    function updateShort(id, value) { answers[id] = value; updateHeaderAndTabs(); renderDotNav(); }
+    function toggleHint(id) { hintsShown[id] = !hintsShown[id]; renderQuestions(); }
+    function gradeSingle(id) {
+      const q = QUESTIONS.find(x => x.id === id);
+      const res = evaluateQuestion(q);
+      graded[id] = res === null ? false : res;
+      renderAll();
+    }
+    function markSelfCorrect(id) { graded[id] = true; renderAll(); }
+    function gradeAllVisible() {
+      QUESTIONS.forEach(q => {
+        const res = evaluateQuestion(q);
+        graded[q.id] = res === null ? false : res;
+      });
+      hasFinalGraded = true;
+      renderAll();
+      document.getElementById('resultBanner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function resetAll() {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      Object.keys(graded).forEach(k => delete graded[k]);
+      Object.keys(hintsShown).forEach(k => delete hintsShown[k]);
+      hasFinalGraded = false;
+      if (currentTab === 'wrong') currentTab = 'all';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleCard(idx) { flippedCards[idx] = !flippedCards[idx]; renderFlashcards(); }
+    function flipAllCards(state) { FLASHCARDS.forEach((_, i) => { flippedCards[i] = state; }); renderFlashcards(); }
+    function scrollToQ(id) {
+      const el = document.getElementById(`q-card-${id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function escapeAttr(s) { return escapeHtml(s).replace(/'/g, '&#39;'); }
+
+    renderAll();
+  </script>
+</body>
+</html>
